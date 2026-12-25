@@ -1,0 +1,414 @@
+{
+ "wasser": {
+  "sek": 2.313399999999965,
+  "text": "Der Wasserkreislauf\nLies den Text genau durch und\nmarkiere die Fachbegriffe.\nDer Wasserkreislauf beschreibt den\nständigen Weg des Wassers auf der\nErde. Die Sonne erwärmt das Wasser\nin Meeren, Seen und Flüssen. Dabei\nverdunstet das Wasser und steigt\nals Wasserdampf nach oben. In der\nHöhe kühlt die Luft ab. Der\nWasserdampf kondensiert zu kleinen\nTröpfchen und bildet Wolken. Der\nNiederschlag nimmt zu. Er fällt\nals Regen, Schnee oder Hagel auf\ndie Erde. Etwa 97 Prozent des\nWassers auf der Erde sind\nSalzwasser. Nur etwa 3 Prozent\nsind Süßwasser. Ein Teil des\nRegens versickert im Boden und\nwird zu Grundwasser. Über Quellen,\nBäche und Flüsse fließt das Wasser\nzurück ins Meer.\nAufgaben\n1. Erkläre den Unterschied\nzwischen Verdunstung und\nKondensation.\n2. Warum ist die Sonne für den\nWasserkreislauf wichtig?",
+  "fach": "Mathe",
+  "thema": "Der Wasserkreislauf",
+  "zusammenfassung": [
+   "Der Wasserkreislauf beschreibt den ständigen Weg des Wassers auf der Erde.",
+   "Die Sonne erwärmt das Wasser in Meeren, Seen und Flüssen.",
+   "Dabei verdunstet das Wasser und steigt als Wasserdampf nach oben.",
+   "Der Wasserdampf kondensiert zu kleinen Tröpfchen und bildet Wolken.",
+   "Der Niederschlag fällt als Regen, Schnee oder Hagel auf die Erde.",
+   "Etwa 97 Prozent des Wassers auf der Erde sind Salzwasser.",
+   "Über Quellen, Bäche und Flüsse fließt das Wasser zurück ins Meer."
+  ],
+  "karten": [
+   {
+    "frage": "Was weißt du über den Wasserkreislauf?",
+    "antwort": "Der Wasserkreislauf beschreibt den ständigen Weg des Wassers auf der Erde.",
+    "aussage": "Der Wasserkreislauf beschreibt den ständigen Weg des Wassers auf der Erde.",
+    "quelle": ""
+   },
+   {
+    "frage": "Was weißt du über die Sonne?",
+    "antwort": "Die Sonne erwärmt das Wasser in Meeren, Seen und Flüssen.",
+    "aussage": "Die Sonne erwärmt das Wasser in Meeren, Seen und Flüssen.",
+    "quelle": ""
+   },
+   {
+    "frage": "Was weißt du über den Wasserdampf?",
+    "antwort": "Der Wasserdampf kondensiert zu kleinen Tröpfchen und bildet Wolken.",
+    "aussage": "Der Wasserdampf kondensiert zu kleinen Tröpfchen und bildet Wolken.",
+    "quelle": ""
+   },
+   {
+    "frage": "Was weißt du über den Niederschlag?",
+    "antwort": "Der Niederschlag nimmt zu. Der Niederschlag fällt als Regen, Schnee oder Hagel auf die Erde.",
+    "aussage": "Der Niederschlag nimmt zu. Der Niederschlag fällt als Regen, Schnee oder Hagel auf die Erde.",
+    "quelle": ""
+   }
+  ],
+  "quiz": [
+   {
+    "frage": "Welches Wort fehlt? Dabei _____ das Wasser und steigt als Wasserdampf nach oben.",
+    "richtig": "verdunstet",
+    "falsch": [
+     "kondensiert",
+     "versickert"
+    ],
+    "aussage": "Dabei verdunstet das Wasser und steigt als Wasserdampf nach oben.",
+    "quelle": "Dabei verdunstet das Wasser und steigt als Wasserdampf nach oben.",
+    "erklaerung": "Auf deinem Blatt steht: „Dabei verdunstet das Wasser und steigt als Wasserdampf nach oben.“"
+   },
+   {
+    "frage": "Welches Wort fehlt? Der Wasserdampf _____ zu kleinen Tröpfchen und bildet Wolken.",
+    "richtig": "kondensiert",
+    "falsch": [
+     "versickert",
+     "verdunstet"
+    ],
+    "aussage": "Der Wasserdampf kondensiert zu kleinen Tröpfchen und bildet Wolken.",
+    "quelle": "Der Wasserdampf kondensiert zu kleinen Tröpfchen und bildet Wolken.",
+    "erklaerung": "Auf deinem Blatt steht: „Der Wasserdampf kondensiert zu kleinen Tröpfchen und bildet Wolken.“"
+   },
+   {
+    "frage": "Welches Wort fehlt? Etwa 97 Prozent des Wassers auf der Erde sind _____.",
+    "richtig": "Salzwasser",
+    "falsch": [
+     "Grundwasser",
+     "Süßwasser"
+    ],
+    "aussage": "Etwa 97 Prozent des Wassers auf der Erde sind Salzwasser.",
+    "quelle": "Etwa 97 Prozent des Wassers auf der Erde sind Salzwasser.",
+    "erklaerung": "Auf deinem Blatt steht: „Etwa 97 Prozent des Wassers auf der Erde sind Salzwasser.“"
+   },
+   {
+    "frage": "Welches Wort fehlt? Nur etwa 3 Prozent sind _____.",
+    "richtig": "Süßwasser",
+    "falsch": [
+     "Salzwasser",
+     "Grundwasser"
+    ],
+    "aussage": "Nur etwa 3 Prozent sind Süßwasser.",
+    "quelle": "Nur etwa 3 Prozent sind Süßwasser.",
+    "erklaerung": "Auf deinem Blatt steht: „Nur etwa 3 Prozent sind Süßwasser.“"
+   },
+   {
+    "frage": "Welches Wort fehlt? Ein Teil des Regens versickert im Boden und wird zu _____.",
+    "richtig": "Grundwasser",
+    "falsch": [
+     "Salzwasser",
+     "Süßwasser"
+    ],
+    "aussage": "Ein Teil des Regens versickert im Boden und wird zu Grundwasser.",
+    "quelle": "Ein Teil des Regens versickert im Boden und wird zu Grundwasser.",
+    "erklaerung": "Auf deinem Blatt steht: „Ein Teil des Regens versickert im Boden und wird zu Grundwasser.“"
+   },
+   {
+    "frage": "Welches Wort fehlt? Über _____, Bäche und Flüsse fließt das Wasser zurück ins Meer.",
+    "richtig": "Quellen",
+    "falsch": [
+     "Wolken",
+     "Pfützen"
+    ],
+    "aussage": "Über Quellen, Bäche und Flüsse fließt das Wasser zurück ins Meer.",
+    "quelle": "Über Quellen, Bäche und Flüsse fließt das Wasser zurück ins Meer.",
+    "erklaerung": "Auf deinem Blatt steht: „Über Quellen, Bäche und Flüsse fließt das Wasser zurück ins Meer.“"
+   }
+  ]
+ },
+ "herz": {
+  "sek": 1.4430999999999767,
+  "text": "Das Herz\nUnterstreiche wichtige Begriffe.\nDas Herz ist ein Hohlmuskel, der das Blut durch den\nKörper pumpt. Es schlägt etwa 70-mal in der Minute.\nDas Herz besteht aus zwei Hälften. Jede Hälfte hat\neinen Vorhof und eine Herzkammer. Die Arterien\nführen das Blut vom Herzen weg. Die Venen bringen\ndas Blut zum Herzen zurück. In der Lunge nimmt das\nBlut Sauerstoff auf und gibt Kohlenstoffdioxid ab.\nDie Herzklappen sorgen dafür, dass das Blut nur in\neine Richtung fließt.\nA Aufgaben\n1. Beschrifte die Abbildung.\n2. Erkläre den Unterschied zwischen Arterien und\nVenen. .",
+  "fach": "Natur und Technik",
+  "thema": "Das Herz",
+  "zusammenfassung": [
+   "Das Herz ist ein Hohlmuskel. Er pumpt das Blut durch den Körper.",
+   "Das Herz schlägt etwa 70-mal in der Minute.",
+   "Die Arterien führen das Blut vom Herzen weg.",
+   "Die Venen bringen das Blut zum Herzen zurück.",
+   "In der Lunge nimmt das Blut Sauerstoff auf und gibt Kohlenstoffdioxid ab.",
+   "Die Herzklappen sorgen dafür, dass das Blut nur in eine Richtung fließt."
+  ],
+  "karten": [
+   {
+    "frage": "Was ist das Herz?",
+    "antwort": "Ein Hohlmuskel, der das Blut durch den Körper pumpt.",
+    "aussage": "Das Herz ist ein Hohlmuskel, der das Blut durch den Körper pumpt.",
+    "quelle": "Das Herz ist ein Hohlmuskel, der das Blut durch den Körper pumpt."
+   },
+   {
+    "frage": "Woraus besteht das Herz?",
+    "antwort": "Aus zwei Hälften.",
+    "aussage": "Das Herz besteht aus zwei Hälften.",
+    "quelle": "Das Herz besteht aus zwei Hälften."
+   },
+   {
+    "frage": "Wofür sorgen die Herzklappen?",
+    "antwort": "Dass das Blut nur in eine Richtung fließt.",
+    "aussage": "Die Herzklappen sorgen dafür, dass das Blut nur in eine Richtung fließt.",
+    "quelle": "Die Herzklappen sorgen dafür, dass das Blut nur in eine Richtung fließt."
+   },
+   {
+    "frage": "Was weißt du über die Arterien?",
+    "antwort": "Die Arterien führen das Blut vom Herzen weg.",
+    "aussage": "Die Arterien führen das Blut vom Herzen weg.",
+    "quelle": ""
+   },
+   {
+    "frage": "Was weißt du über die Venen?",
+    "antwort": "Die Venen bringen das Blut zum Herzen zurück.",
+    "aussage": "Die Venen bringen das Blut zum Herzen zurück.",
+    "quelle": ""
+   }
+  ],
+  "quiz": [
+   {
+    "frage": "Welcher Begriff ist gemeint? „Ein Hohlmuskel, der das Blut durch den Körper pumpt.“",
+    "richtig": "Herz",
+    "falsch": [
+     "Gehirn",
+     "Auge"
+    ],
+    "aussage": "Das Herz ist ein Hohlmuskel, der das Blut durch den Körper pumpt.",
+    "quelle": "Das Herz ist ein Hohlmuskel, der das Blut durch den Körper pumpt.",
+    "erklaerung": "Auf deinem Blatt steht: „Das Herz ist ein Hohlmuskel, der das Blut durch den Körper pumpt.“"
+   },
+   {
+    "frage": "Welches Wort fehlt? Das Herz ist ein _____, der das Blut durch den Körper pumpt.",
+    "richtig": "Hohlmuskel",
+    "falsch": [
+     "Knochen",
+     "Knorpel"
+    ],
+    "aussage": "Das Herz ist ein Hohlmuskel, der das Blut durch den Körper pumpt.",
+    "quelle": "Das Herz ist ein Hohlmuskel, der das Blut durch den Körper pumpt.",
+    "erklaerung": "Auf deinem Blatt steht: „Das Herz ist ein Hohlmuskel, der das Blut durch den Körper pumpt.“"
+   },
+   {
+    "frage": "Welches Wort fehlt? Das Herz schlägt etwa 70-mal in der _____.",
+    "richtig": "Minute",
+    "falsch": [
+     "Stunde",
+     "Sekunde"
+    ],
+    "aussage": "Das Herz schlägt etwa 70-mal in der Minute.",
+    "quelle": "Das Herz schlägt etwa 70-mal in der Minute.",
+    "erklaerung": "Auf deinem Blatt steht: „Das Herz schlägt etwa 70-mal in der Minute.“"
+   },
+   {
+    "frage": "Welches Wort fehlt? Jede Hälfte hat einen Vorhof und eine _____.",
+    "richtig": "Herzkammer",
+    "falsch": [
+     "Hauptschlagader",
+     "Herzklappe"
+    ],
+    "aussage": "Jede Hälfte hat einen Vorhof und eine Herzkammer.",
+    "quelle": "Jede Hälfte hat einen Vorhof und eine Herzkammer.",
+    "erklaerung": "Auf deinem Blatt steht: „Jede Hälfte hat einen Vorhof und eine Herzkammer.“"
+   },
+   {
+    "frage": "Welches Wort fehlt? Die _____ führen das Blut vom Herzen weg.",
+    "richtig": "Arterien",
+    "falsch": [
+     "Venen",
+     "Kapillaren"
+    ],
+    "aussage": "Die Arterien führen das Blut vom Herzen weg.",
+    "quelle": "Die Arterien führen das Blut vom Herzen weg.",
+    "erklaerung": "Auf deinem Blatt steht: „Die Arterien führen das Blut vom Herzen weg.“"
+   },
+   {
+    "frage": "Welches Wort fehlt? Die _____ bringen das Blut zum Herzen zurück.",
+    "richtig": "Venen",
+    "falsch": [
+     "Arterien",
+     "Kapillaren"
+    ],
+    "aussage": "Die Venen bringen das Blut zum Herzen zurück.",
+    "quelle": "Die Venen bringen das Blut zum Herzen zurück.",
+    "erklaerung": "Auf deinem Blatt steht: „Die Venen bringen das Blut zum Herzen zurück.“"
+   },
+   {
+    "frage": "Welches Wort fehlt? In der Lunge nimmt das Blut Sauerstoff auf und gibt _____ ab.",
+    "richtig": "Kohlenstoffdioxid",
+    "falsch": [
+     "Ozon",
+     "Methan"
+    ],
+    "aussage": "In der Lunge nimmt das Blut Sauerstoff auf und gibt Kohlenstoffdioxid ab.",
+    "quelle": "In der Lunge nimmt das Blut Sauerstoff auf und gibt Kohlenstoffdioxid ab.",
+    "erklaerung": "Auf deinem Blatt steht: „In der Lunge nimmt das Blut Sauerstoff auf und gibt Kohlenstoffdioxid ab.“"
+   },
+   {
+    "frage": "Welches Wort fehlt? Die _____ sorgen dafür, dass das Blut nur in eine Richtung fließt.",
+    "richtig": "Herzklappen",
+    "falsch": [
+     "Lungenbläschen",
+     "Herzkranzgefäße"
+    ],
+    "aussage": "Die Herzklappen sorgen dafür, dass das Blut nur in eine Richtung fließt.",
+    "quelle": "Die Herzklappen sorgen dafür, dass das Blut nur in eine Richtung fließt.",
+    "erklaerung": "Auf deinem Blatt steht: „Die Herzklappen sorgen dafür, dass das Blut nur in eine Richtung fließt.“"
+   }
+  ]
+ },
+ "weimar": {
+  "sek": 1.4322000000000117,
+  "text": "Die Weimarer Republik\n\nArbeite mit deinem Partner.\nNach dem Ersten Weltkrieg wurde\nDeutschland 1918 eine Republik. Der\nKaiser Wilhelm II. floh in die\nNiederlande. Am 9. November 1918 rief\nPhilipp Scheidemann die Republik aus.\nFriedrich Ebert wurde der erste\nReichspräsident. Im Jahr 1923 gab es\n\neine Hyperinflation. Das Geld verlor\njeden Tag an Wert. 1929 begann die\nWeltwirtschaftskrise und Millionen\n\nMenschen wurden arbeitslos.\nAufgaben\nAufgabe 1: Markiere alle Jahreszahlen im\nText.\nTipp: Nutze das Buch auf Seite 45.",
+  "fach": "Politik und Geschichte",
+  "thema": "Die Weimarer Republik",
+  "zusammenfassung": [
+   "Nach dem Ersten Weltkrieg wurde Deutschland 1918 eine Republik.",
+   "Der Kaiser Wilhelm II. floh in die Niederlande.",
+   "Am 9. November 1918 rief Philipp Scheidemann die Republik aus.",
+   "Friedrich Ebert wurde der erste Reichspräsident.",
+   "Im Jahr 1923 gab es eine Hyperinflation.",
+   "1929 begann die Weltwirtschaftskrise und Millionen Menschen wurden arbeitslos."
+  ],
+  "karten": [],
+  "quiz": [
+   {
+    "frage": "Wer rief am 9. November 1918 die Republik aus?",
+    "richtig": "Philipp Scheidemann",
+    "falsch": [
+     "Gustav Stresemann",
+     "Karl Liebknecht"
+    ],
+    "aussage": "Am 9. November 1918 rief Philipp Scheidemann die Republik aus.",
+    "quelle": "Am 9. November 1918 rief Philipp Scheidemann die Republik aus.",
+    "erklaerung": "Auf deinem Blatt steht: „Am 9. November 1918 rief Philipp Scheidemann die Republik aus.“"
+   },
+   {
+    "frage": "Wer wurde der erste Reichspräsident?",
+    "richtig": "Friedrich Ebert",
+    "falsch": [
+     "Paul von Hindenburg",
+     "Otto von Bismarck"
+    ],
+    "aussage": "Friedrich Ebert wurde der erste Reichspräsident.",
+    "quelle": "Friedrich Ebert wurde der erste Reichspräsident.",
+    "erklaerung": "Auf deinem Blatt steht: „Friedrich Ebert wurde der erste Reichspräsident.“"
+   },
+   {
+    "frage": "Wann gab es eine Hyperinflation?",
+    "richtig": "1923",
+    "falsch": [
+     "1918",
+     "1929"
+    ],
+    "aussage": "Im Jahr 1923 gab es eine Hyperinflation.",
+    "quelle": "Im Jahr 1923 gab es eine Hyperinflation.",
+    "erklaerung": "Auf deinem Blatt steht: „Im Jahr 1923 gab es eine Hyperinflation.“"
+   },
+   {
+    "frage": "Wann begann die Weltwirtschaftskrise?",
+    "richtig": "1929",
+    "falsch": [
+     "1918",
+     "1923"
+    ],
+    "aussage": "1929 begann die Weltwirtschaftskrise und Millionen Menschen wurden arbeitslos.",
+    "quelle": "1929 begann die Weltwirtschaftskrise und Millionen Menschen wurden arbeitslos.",
+    "erklaerung": "Auf deinem Blatt steht: „1929 begann die Weltwirtschaftskrise und Millionen Menschen wurden arbeitslos.“"
+   },
+   {
+    "frage": "Welches Wort fehlt? Nach dem Ersten Weltkrieg wurde _____ 1918 eine Republik.",
+    "richtig": "Deutschland",
+    "falsch": [
+     "Russland",
+     "Österreich"
+    ],
+    "aussage": "Nach dem Ersten Weltkrieg wurde Deutschland 1918 eine Republik.",
+    "quelle": "Nach dem Ersten Weltkrieg wurde Deutschland 1918 eine Republik.",
+    "erklaerung": "Auf deinem Blatt steht: „Nach dem Ersten Weltkrieg wurde Deutschland 1918 eine Republik.“"
+   },
+   {
+    "frage": "Welches Wort fehlt? Der Kaiser _____ floh in die Niederlande.",
+    "richtig": "Wilhelm II.",
+    "falsch": [
+     "Friedrich Ebert",
+     "Otto von Bismarck"
+    ],
+    "aussage": "Der Kaiser Wilhelm II. floh in die Niederlande.",
+    "quelle": "Der Kaiser Wilhelm II. floh in die Niederlande.",
+    "erklaerung": "Auf deinem Blatt steht: „Der Kaiser Wilhelm II. floh in die Niederlande.“"
+   }
+  ]
+ },
+ "bindung": {
+  "sek": 1.2457000000000116,
+  "text": "Bindung bei Kindern\n\nErgänze die Tabelle mithilfe des Textes.\nUnter Bindung versteht man die enge emotionale\nBeziehung zwischen Kind und Bezugsperson.\nSicher gebundene Kinder suchen Trost bei der\nBezugsperson und lassen sich schnell\nberuhigen. Unsicher-vermeidende Kinder zeigen\nkaum Gefühle und wirken sehr selbstständig.\nFeinfühligkeit bedeutet, die Signale des\nKindes wahrzunehmen und richtig darauf zu\nreagieren.\nAufgaben\nTauscht euch zu zweit über eigene Beispiele\n\naus.",
+  "fach": "Pädagogik",
+  "thema": "Bindung bei Kindern",
+  "zusammenfassung": [
+   "Unter Bindung versteht man die enge emotionale Beziehung zwischen Kind und Bezugsperson.",
+   "Sicher gebundene Kinder suchen Trost bei der Bezugsperson und lassen sich schnell beruhigen.",
+   "Unsicher-vermeidende Kinder zeigen kaum Gefühle und wirken sehr selbstständig.",
+   "Feinfühligkeit bedeutet, die Signale des Kindes wahrzunehmen und richtig darauf zu reagieren."
+  ],
+  "karten": [
+   {
+    "frage": "Was bedeutet „Bindung“?",
+    "antwort": "Die enge emotionale Beziehung zwischen Kind und Bezugsperson.",
+    "aussage": "Unter Bindung versteht man die enge emotionale Beziehung zwischen Kind und Bezugsperson.",
+    "quelle": "Unter Bindung versteht man die enge emotionale Beziehung zwischen Kind und Bezugsperson."
+   },
+   {
+    "frage": "Was bedeutet „Feinfühligkeit“?",
+    "antwort": "Die Signale des Kindes wahrzunehmen und richtig darauf zu reagieren.",
+    "aussage": "Feinfühligkeit bedeutet, die Signale des Kindes wahrzunehmen und richtig darauf zu reagieren.",
+    "quelle": "Feinfühligkeit bedeutet, die Signale des Kindes wahrzunehmen und richtig darauf zu reagieren."
+   },
+   {
+    "frage": "Was weißt du über sicher gebundene Kinder?",
+    "antwort": "Sicher gebundene Kinder suchen Trost bei der Bezugsperson und lassen sich schnell beruhigen.",
+    "aussage": "Sicher gebundene Kinder suchen Trost bei der Bezugsperson und lassen sich schnell beruhigen.",
+    "quelle": ""
+   },
+   {
+    "frage": "Was weißt du über unsicher-vermeidende Kinder?",
+    "antwort": "Unsicher-vermeidende Kinder zeigen kaum Gefühle und wirken sehr selbstständig.",
+    "aussage": "Unsicher-vermeidende Kinder zeigen kaum Gefühle und wirken sehr selbstständig.",
+    "quelle": ""
+   }
+  ],
+  "quiz": [
+   {
+    "frage": "Welcher Begriff ist gemeint? „Die enge emotionale Beziehung zwischen Kind und Bezugsperson.“",
+    "richtig": "Bindung",
+    "falsch": [
+     "Pflege",
+     "Aufsicht"
+    ],
+    "aussage": "Unter Bindung versteht man die enge emotionale Beziehung zwischen Kind und Bezugsperson.",
+    "quelle": "Unter Bindung versteht man die enge emotionale Beziehung zwischen Kind und Bezugsperson.",
+    "erklaerung": "Auf deinem Blatt steht: „Unter Bindung versteht man die enge emotionale Beziehung zwischen Kind und Bezugsperson.“"
+   },
+   {
+    "frage": "Welcher Begriff ist gemeint? „Die Signale des Kindes wahrzunehmen und richtig darauf zu reagieren.“",
+    "richtig": "Feinfühligkeit",
+    "falsch": [
+     "Selbstständigkeit",
+     "Gleichgültigkeit"
+    ],
+    "aussage": "Feinfühligkeit bedeutet, die Signale des Kindes wahrzunehmen und richtig darauf zu reagieren.",
+    "quelle": "Feinfühligkeit bedeutet, die Signale des Kindes wahrzunehmen und richtig darauf zu reagieren.",
+    "erklaerung": "Auf deinem Blatt steht: „Feinfühligkeit bedeutet, die Signale des Kindes wahrzunehmen und richtig darauf zu reagieren.“"
+   },
+   {
+    "frage": "Welches Wort fehlt? Unter Bindung versteht man die enge emotionale Beziehung zwischen Kind und _____.",
+    "richtig": "Bezugsperson",
+    "falsch": [
+     "Nachbarin",
+     "Kinderärztin"
+    ],
+    "aussage": "Unter Bindung versteht man die enge emotionale Beziehung zwischen Kind und Bezugsperson.",
+    "quelle": "Unter Bindung versteht man die enge emotionale Beziehung zwischen Kind und Bezugsperson.",
+    "erklaerung": "Auf deinem Blatt steht: „Unter Bindung versteht man die enge emotionale Beziehung zwischen Kind und Bezugsperson.“"
+   },
+   {
+    "frage": "Welches Wort fehlt? Sicher gebundene Kinder suchen _____ bei der Bezugsperson und lassen sich schnell beruhigen.",
+    "richtig": "Trost",
+    "falsch": [
+     "Abstand",
+     "Streit"
+    ],
+    "aussage": "Sicher gebundene Kinder suchen Trost bei der Bezugsperson und lassen sich schnell beruhigen.",
+    "quelle": "Sicher gebundene Kinder suchen Trost bei der Bezugsperson und lassen sich schnell beruhigen.",
+    "erklaerung": "Auf deinem Blatt steht: „Sicher gebundene Kinder suchen Trost bei der Bezugsperson und lassen sich schnell beruhigen.“"
+   }
+  ]
+ }
+}

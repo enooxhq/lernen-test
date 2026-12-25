@@ -1,4 +1,5 @@
 import {GROSS} from './pfad.js';
+import {ausBloecken} from './zeilen.js';
 // Texterkennung auf dem Gerät: kein Bild verlässt das Handy
 const V=GROSS+'vendor/';
 let wk=null,wl='',prog=()=>{};
@@ -27,7 +28,7 @@ function enhance(c){
   const b=(sm[y0*gw+x0]*(1-tx)+sm[y0*gw+x1]*tx)*(1-ty)+(sm[y1*gw+x0]*(1-tx)+sm[y1*gw+x1]*tx)*ty,i=(y*w+q)*4;let v=d[i]/Math.max(30,b);v=(v-.35)/.55;d[i]=d[i+1]=d[i+2]=Math.max(0,Math.min(255,v*255));}}
  x.putImageData(im,0,0);return c}
 export async function readImage(src,{rot=0,lang='deu',onProgress=()=>{}}={}){
- const w=await worker(lang),run=async(r,max,p)=>{prog=p;const c=enhance(await toCanvas(src,r,max));const{data}=await w.recognize(c,{rotateAuto:true});c.width=c.height=0;return{text:data.text,conf:data.confidence,rot:r}};
+ const w=await worker(lang),run=async(r,max,p)=>{prog=p;const c=enhance(await toCanvas(src,r,max));const{data}=await w.recognize(c,{rotateAuto:true},{text:true,blocks:true});c.width=c.height=0;return{text:ausBloecken(data.blocks)||data.text,conf:data.confidence,rot:r}};
  let res=await run(rot,2200,v=>onProgress(v*.8));
  // Foto liegt auf der Seite oder steht Kopf? Klein testen, dann richtig lesen.
  if(res.conf<62||res.text.trim().length<15){const t=[];for(const a of[90,270,180])t.push(await run((rot+a)%360,1300,()=>{}));t.sort((a,b)=>b.conf-a.conf);

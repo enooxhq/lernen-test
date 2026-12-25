@@ -1,5 +1,7 @@
 // Macht aus Arbeitsblatt-Text Lerninhalte. Läuft komplett auf dem Gerät.
 import {uid,shuffle,de} from './util.js';
+import {verbinde,ganzerSatz,lueckeOk} from './zeilen.js';
+import {pruefe} from './pruefen.js';
 import {BANK,gleiche,VORNAMEN,GLOSSAR} from './wissen.js';
 const SUBJ={
 Mathe:'gleichung prozent bruch brüche dreieck rechteck kreis umfang fläche volumen berechne rechne zinsen wurzel funktion winkel dreisatz term zahl zahlen summe diagramm maßstab cm² pythagoras potenz',
@@ -21,23 +23,18 @@ export function guessSubject(text,allowed){
   if(n>bs){bs=n;best=s}}
  return{subject:best,sure:bs>=2}}
 export function cleanText(t){
- return t.replace(/\r/g,'').replace(/[|¦]/g,'').replace(/(\p{Ll})[-­]\n\s*(\p{Ll})/gu,'$1$2').replace(/[ \t]+/g,' ')
- .split('\n').map(l=>l.trim().replace(/\s+[;:,'`~°»«]$/,'')).filter(l=>!/^(name|datum|klasse|date|class)\b\s*[:.]?\s*(_+|\.{3,}|$|(datum|klasse|date|class)\b)/i.test(l)).filter(l=>!l||/\d.*[=%]|[=%].*\d/.test(l)||(l.match(/[\p{L}\d]/gu)||[]).length>=Math.max(2,l.length*.45)).join('\n').replace(/\n{3,}/g,'\n\n').replace(/([^\n]{32,}[^\n.!?:;])\n\n(?=[\p{L}\d])/gu,(m,a)=>/(^|\n)?\s*([a-h]\)|\d+[.)])\s/.test(a.slice(0,4))?m:a+'\n').trim()}
+ return t.replace(/\r/g,'').replace(/(\p{Lu}\p{Ll}+ )([Il1|]{2,3})(?=\.)/gu,(m,a,b)=>/^\d+$/.test(b)?m:a+'I'.repeat(b.length)).replace(/[|¦]/g,'').replace(/(\p{Ll})[-­]\n\s*(\p{Ll})/gu,'$1$2').replace(/[ \t]+/g,' ')
+ .split('\n').map(l=>l.trim().replace(/\s+[;:,'`~°»«]$/,'')).filter(l=>!/^(name|datum|klasse|date|class)\b\s*[:.]?\s*(_+|\.{3,}|$|(datum|klasse|date|class)\b)/i.test(l)).filter(l=>!l||/\d.*[=%]|[=%].*\d/.test(l)||(l.match(/[\p{L}\d]/gu)||[]).length>=Math.max(2,l.length*.45)).join('\n').replace(/\n{3,}/g,'\n\n').trim()}
 const head=l=>l.length<=60&&!/[.;,]$/.test(l)&&/\p{L}{3}/u.test(l)&&!/^(name|datum|klasse|date|class)\b/i.test(l);
 export function guessTitle(t){const ls=t.split('\n').map(l=>l.trim()).filter(Boolean);
  const h=ls.slice(0,6).find(l=>head(l)&&!/[=?]/.test(l))||ls.find(l=>/\p{L}{3}/u.test(l))||'Arbeitsblatt';
  return h.replace(/^(arbeitsblatt|ab)\s*(nr\.?)?\s*\d*\s*[:\-–]\s*/i,'').replace(/^[\d.)•\-–\s]+/,'').slice(0,60)||'Arbeitsblatt'}
 export function sentences(t){
- const blocks=[];let cur='';
- for(const l of t.split('\n').map(x=>x.trim())){
-  if(/^(name|datum|klasse|date|class)\b\s*:?\s*[_.\s]*/i.test(l)&&l.length<60&&/[_:]/.test(l))continue;
-  if(!l||/^([•\-–*]|\d+[.)])\s/.test(l)){if(cur)blocks.push(cur);cur=l.replace(/^([•\-–*]|\d+[.)])\s*/,'');continue}
-  if(cur&&(head(cur)&&/^\p{Lu}/u.test(l)&&cur.length<45)){blocks.push(cur);cur=l}else cur=cur?cur+' '+l:l;
-  if(/[.!?]$/.test(cur)&&!/\b(z|B|ca|bzw|Nr|usw)\.$/.test(cur)){blocks.push(cur);cur=''}}
- if(cur)blocks.push(cur);
  const out=[];
- for(const b of blocks){const s=b.replace(/\b(z|d|u|v|o)\. ?(B|h|a|A|Chr)\./g,'$1$2§').replace(/\b(ca|usw|bzw|Nr|Dr|Abb|S|vgl)\./g,'$1§').replace(/(\d)\.(?=\s?\p{L}|\d)/gu,'$1§').split(/(?<=[.!?])\s+(?=[\p{Lu}„\d])/u);
-  s.forEach(x=>out.push(x.replace(/\b([zduvo])(B|h|a|A|Chr)§/g,'$1. $2.').replace(/§(?!\s?\d)/g,'.').trim()))}
+ for(const b of verbinde(t).split('\n').map(x=>x.trim()).filter(Boolean)){
+  if(/^(name|datum|klasse|date|class)\b\s*:?\s*[_.\s]*/i.test(b)&&b.length<60&&/[_:]/.test(b))continue;
+  const s=b.replace(/^([•●▪*–-]|\(?\d{1,2}\s*[.)])\s+/,'').replace(/\b(z|d|u|v|o)\. ?(B|h|a|A|Chr)\./g,'$1$2§').replace(/\b(ca|usw|bzw|Nr|Dr|Abb|S|vgl)\./g,'$1§').replace(/(\d)\.(?=\s?\p{L}|\d)/gu,'$1§').split(/(?<=[.!?])\s+(?=[\p{Lu}„\d])/u);
+  s.forEach(x=>out.push(x.replace(/\b([zduvo])(B|h|a|A|Chr)§/g,'$1. $2.').replace(/(\d)§/g,'$1.').replace(/§/g,'.').trim()))}
  return out.filter(Boolean)}
 /* ---------- Arbeitsanweisungen erkennen ---------- */
 const ORG='markier|unterstreich|kreuz|lies|les|beschrift|besprich|besprech|arbeit|tausch|vergleich.{0,3} (?:eure|ihre|deine|die lösung|mit)|schneid|kleb|mal|hör|schau|öffn|nutz|benutz|verwend|schlag|präsentier|diskutier|übertrag|trag|füll|ergänz|ordn|verbind|zeichn|schreib|notier|bearbeit|überprüf|kontrollier|kontrollier|korrigier|setz|bild|wähl|sammel|sammle|gestalt|erstell|such|finde|find|beantwort|formulier|recherchier|informier|achte|beacht|denk|überleg|leg|gib|wiederhol|partnerarbeit|gruppenarbeit|einzelarbeit|hausaufgabe';
@@ -82,12 +79,14 @@ const WORT=['zwei','drei','vier','fünf','sechs','sieben','acht'];
 function falsche(wort,satz,vor,nur){const o=[];for(const g of gleiche(wort)){const me=g.find(x=>x.w===wort);for(const x of g){if(x.w===wort||rx(x.w).test(satz)||o.includes(x.w))continue;if(vor&&me.a!==x.a)continue;o.push(x.w)}}
  return shuffle(o).sort((a,b)=>(nur.has(b)?1:0)-(nur.has(a)?1:0)).slice(0,2)}
 
+// Lernsätze eines Blatts, mit aufgelösten „Er/Sie/Es“
+export const lernsaetze=text=>beziehe(sentences(text).map(s=>satzArt(s)).filter(x=>x.art==='info'&&(ganzerSatz(x.s)||/^[^.]{2,40}: /.test(x.s))).map(x=>x.s));
 export function makeItems(text,subject){
  const id=uid(),items=[],roh=sentences(text.split('\n').filter(l=>!/^\s*[\p{L} '’\/]{2,30}\s(?:[-–—=]|→)\s[\p{L}„][^.!?]{1,50}$/u.test(l)).join('\n')).map(s=>({s,...satzArt(s)}));
  let imTeil=false;const lines=text.split('\n').map(l=>l.trim());
- const denk=roh.filter(x=>x.art==='denk').map(x=>x.s),info=beziehe(roh.filter(x=>x.art==='info'&&/[.!]$/.test(x.s)&&x.s.length>14&&x.s.length<320&&/\p{L}{4}/u.test(x.s)&&!x.s.includes('__')).map(x=>x.s.replace(/^[A-ZÄÖÜ][^.:!?]{2,45}? (?=(Der|Die|Das|Unter|Im|In|Am|Nach) \p{L}+ [^.]*\.$)/u,m=>/[a-zäöü]\s$/.test(m)&&m.trim().split(' ').length<=1?'':m)));
+ const denk=roh.filter(x=>x.art==='denk').map(x=>x.s),info=beziehe(roh.filter(x=>x.art==='info'&&/[.!]$/.test(x.s)&&x.s.length>14&&x.s.length<320&&/\p{L}{4}/u.test(x.s)&&!x.s.includes('__')&&ganzerSatz(x.s)).map(x=>x.s.replace(/^[A-ZÄÖÜ][^.:!?]{2,45}? (?=(Der|Die|Das|Unter|Im|In|Am|Nach) \p{L}+ [^.]*\.$)/u,m=>/[a-zäöü]\s$/.test(m)&&m.trim().split(' ').length<=1?'':m)));
  const kw=keywords(info),alleW=new Set([...kw.keys()]),src=s=>`Auf deinem Blatt steht: „${s}“`;
- const add=o=>{if(items.length<44&&!items.some(i=>i.q===o.q&&i.type===o.type))items.push({id:`${id}-${items.length}`,...o})};
+ const add=o=>{if(/_____/.test(o.q)&&!lueckeOk(o.q.replace(/^(Welches Wort fehlt|Welche Zahl fehlt|Wie viele)\?\s*/,'')))return;if(items.length<44&&!items.some(i=>i.q===o.q&&i.type===o.type))items.push({id:`${id}-${items.length}`,...o})};
  // 1) Begriffe mit Erklärung: „Fest: …“, „house - Haus“
  const pairs=[];
  for(const l0 of lines){const l=l0.replace(/^([•*–-]|\d+[.)])\s*/,''),m=l.match(/^([\p{L}][\p{L} '’()\/.-]{1,40}?)\s*(?:\s[-–—]\s|=|:|→)\s*([\p{L}„(][^=]{1,140})$/u);
@@ -136,7 +135,7 @@ export function makeItems(text,subject){
   if((m=s.match(/\b(zwei|drei|vier|fünf|sechs)\b(?= \p{L})/u))){const f=shuffle(WORT.filter(x=>x!==m[1])).slice(0,2);add({type:'mc',luecke:1,q:`Wie viele? ${s.replace(m[1],'_____')}`,a:m[1],opts:[m[1],...f],ex:src(s)});n++}}
  // 5) „Stimmt das?“ nur mit klar gegensätzlichen Begriffen
  let k=0;for(const s of info){if(k>=4)break;if(pairs.some(p=>s.startsWith(p[0]+':')))continue;for(const g of BANK){const a=g.find(x=>rx(x.w).test(s));if(!a||a.a==='-'&&!/^(fest|flüssig|gasförmig)$/i.test(a.w)||/^(Kaiser|König|Reichs|Bundes|Minute|Sekunde|Stunde|Herz$)/.test(a.w))continue;const b=g.find(x=>x.w!==a.w&&x.a===a.a&&alleW.has(x.w)&&!rx(x.w).test(s));if(!b||(s.match(new RegExp(rx(a.w).source,'gu'))||[]).length!==1)continue;
-  const falsch=k%2===0;add({type:'mc',tf:1,q:`Stimmt das? „${falsch?s.replace(rx(a.w),`$1${b.w}`):s}“`,a:falsch?'Nein, stimmt nicht':'Ja, stimmt',opts:['Ja, stimmt','Nein, stimmt nicht'],ex:`Richtig ist: „${s}“`});k++;break}}
+  const falsch=k%2===0;if(falsch&&pruefe(s.replace(rx(a.w),`$1${b.w}`),info).s!=='widerspruch')continue;add({type:'mc',tf:1,q:`Stimmt das? „${falsch?s.replace(rx(a.w),`$1${b.w}`):s}“`,a:falsch?'Nein, stimmt nicht':'Ja, stimmt',opts:['Ja, stimmt','Nein, stimmt nicht'],ex:`Richtig ist: „${s}“`});k++;break}}
  // 6) Karten zu wichtigen Themenwörtern
  const nach=new Map();for(const s of info){const u=subjekt(s);if(u&&kw.has(u.kern)&&!defs.some(d=>d[2]===s)&&!pairs.some(p=>s.startsWith(p[0])))nach.set(u.t,[...(nach.get(u.t)||[]),s])}
  for(const[t,ss]of nach){if(items.filter(i=>i.type==='card').length>=14)break;if(items.some(i=>i.type==='card'&&ss.some(s=>i.ex===src(s))))continue;add({type:'card',q:`Was weißt du über ${low(t).replace(/^der /,'den ').replace(/^ein (?=\p{Lu})/u,'einen ')}?`,a:ss.slice(0,3).join(' '),ex:''})}
@@ -144,7 +143,7 @@ export function makeItems(text,subject){
  rechnen(text,add);
  // 8) Aufgaben vom Blatt, mit passender Stelle als Lösungshilfe
  for(const s of denk){if(s.length<9||s.length>260||(subject==='Mathe'&&/[=]/.test(s)))continue;
-  const wl=(s.match(/\p{Lu}[\p{L}-]{3,}/gu)||[]).slice(/^\p{Lu}/u.test(s)?1:0).filter(w=>!STOP.has(w.toLowerCase())).map(w=>w.replace(/(en|n|e|s|es)$/,'')),hit=info.map((x,i)=>({x,i,v:wl.filter(w=>x.toLowerCase().includes(w.toLowerCase())).length})).filter(y=>y.v).sort((a,b)=>b.v-a.v||a.i-b.i).slice(0,3).sort((a,b)=>a.i-b.i).map(y=>y.x);
+  const wl=(s.match(/\p{Lu}[\p{L}-]{3,}/gu)||[]).slice(/^\p{Lu}/u.test(s)?1:0).filter(w=>!STOP.has(w.toLowerCase())).map(w=>w.replace(/(ung|ion|ation|en|n|e|s|es)$/,'').replace(/(at)$/,'')),hit=info.map((x,i)=>({x,i,v:wl.filter(w=>x.toLowerCase().includes(w.toLowerCase())).length})).filter(y=>y.v).sort((a,b)=>b.v-a.v||a.i-b.i).slice(0,3).sort((a,b)=>a.i-b.i).map(y=>y.x);
   const gl=(s.match(/\p{L}{5,}/gu)||[]).filter(w=>GLOSSAR[w]).slice(0,2).map(w=>`${w}: ${GLOSSAR[w]}.`);
   add({type:'task',q:s,a:[...gl,...hit].join(' '),ex:hit.length?`So gehst du vor: 1. Das wichtigste Wort in der Aufgabe finden${wl.length?` (${(s.match(/\p{Lu}[\p{L}-]{3,}/gu)||[]).slice(/^\p{Lu}/u.test(s)?1:0).slice(0,2).join(', ')})`:''}. 2. Die Stelle auf dem Blatt suchen. 3. Mit eigenen Worten antworten.`:'',stelle:hit.length||gl.length?1:0})}
  // Zusammenfassung: nur Lernstoff
@@ -179,23 +178,25 @@ export const aiPrompt=(topic,kind)=>`Du bist eine geduldige Lehrerin. Ich lerne 
 Erstelle daraus Lerninhalte in sehr einfacher Sprache: kurze Sätze, keine unnötigen Fremdwörter, Beispiele aus dem Alltag. Alles muss fachlich stimmen. Korrigiere offensichtliche Lesefehler im Text.
 
 Antworte NUR mit JSON in genau dieser Form:
-{"zusammenfassung":["3 bis 5 kurze Sätze"],"erklaerungen":["sehr einfache Erklärung","andere Erklärung mit einem Bild oder Vergleich","Schritt für Schritt"],"beispiel":"ein praktisches Beispiel","karten":[{"frage":"","antwort":""}],"quiz":[{"frage":"","richtig":"","falsch":["",""],"erklaerung":""}],"aufgaben":[{"frage":"","loesung":"","erklaerung":""}]}
+{"zusammenfassung":["3 bis 5 kurze Sätze"],"erklaerungen":["sehr einfache Erklärung","andere Erklärung mit einem Bild oder Vergleich","Schritt für Schritt"],"beispiel":"ein praktisches Beispiel","karten":[{"frage":"","antwort":"","quelle":"genauer Satz vom Arbeitsblatt"}],"quiz":[{"frage":"","richtig":"","falsch":["",""],"aussage":"ganzer richtiger Satz, der die richtige Antwort wörtlich enthält","quelle":"genauer Satz vom Arbeitsblatt","erklaerung":""}],"aufgaben":[{"frage":"","loesung":"","erklaerung":""}]}
 Bitte 6 Karten, 8 Quizfragen und 4 Aufgaben.
 
 TEXT VOM ARBEITSBLATT:
 ${topic.text}`;
-export function parseAi(raw){
+export function parseAi(raw,text=''){
  let s=String(raw).trim();const a=s.indexOf('{'),b=s.lastIndexOf('}');if(a<0||b<=a)throw Error('In der Antwort ist kein Lernpaket. Kopiere bitte die ganze Antwort.');
  s=s.slice(a,b+1);let j;
  const tries=[s,s.replace(/,\s*([}\]])/g,'$1'),s.replace(/[\u201C\u201D]/g,'"').replace(/,\s*([}\]])/g,'$1')];
  for(const t of tries){try{j=JSON.parse(t);break}catch{}}
  if(!j)throw Error('Die Antwort ist nicht vollständig. Kopiere sie noch einmal ganz.');
  const st=x=>typeof x==='string'||typeof x==='number'?String(x).trim().slice(0,1500):'',arr=x=>Array.isArray(x)?x:x?[x]:[],id=uid(),items=[];
+ const saetze=text?lernsaetze(text):[];let weg=0;const zit=(q,e)=>[e,q&&`Auf deinem Blatt steht: „${q}“`].filter(Boolean).join(' ');
+ const gut=(aus,q)=>{if(!text||!aus)return true;const r=pruefe(aus,saetze,q);if(r.s==='widerspruch'){weg++;return false}return true};
  const add=o=>items.push({id:`${id}-${items.length}`,...o});
- arr(j.karten).forEach(k=>st(k?.frage)&&st(k?.antwort)&&add({type:'card',q:st(k.frage),a:st(k.antwort),ex:st(k.erklaerung)}));
- arr(j.quiz).forEach(k=>{const r=st(k?.richtig),f=[...new Set(arr(k?.falsch).map(st))].filter(x=>x&&x!==r).slice(0,3);if(st(k?.frage)&&r&&f.length)add({type:'mc',q:st(k.frage),a:r,opts:[r,...f],ex:st(k.erklaerung)})});
+ arr(j.karten).forEach(k=>st(k?.frage)&&st(k?.antwort)&&gut(st(k.antwort),st(k.quelle))&&add({type:'card',q:st(k.frage),a:st(k.antwort),ex:zit(st(k.quelle),st(k.erklaerung))}));
+ arr(j.quiz).forEach(k=>{const r=st(k?.richtig),f=[...new Set(arr(k?.falsch).map(st))].filter(x=>x&&x!==r).slice(0,3);if(st(k?.frage)&&r&&f.length&&gut(st(k.aussage),st(k.quelle)))add({type:'mc',q:st(k.frage),a:r,opts:[r,...f],ex:zit(st(k.quelle),st(k.erklaerung))})});
  arr(j.aufgaben).forEach(k=>st(k?.frage)&&st(k?.loesung)&&add({type:'task',q:st(k.frage),a:st(k.loesung),ex:st(k.erklaerung)}));
- const res={summary:arr(j.zusammenfassung).map(st).filter(Boolean),simple:arr(j.erklaerungen).map(st).filter(Boolean),example:st(j.beispiel),items};
+ const res={summary:arr(j.zusammenfassung).map(st).filter(Boolean),simple:arr(j.erklaerungen).map(st).filter(Boolean),example:st(j.beispiel),items,weg};
  if(!items.length&&!res.simple.length)throw Error('In der Antwort sind keine Lerninhalte.');
  return res}
 
