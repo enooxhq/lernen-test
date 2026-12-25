@@ -70,3 +70,6 @@ h1,h2,.btn,.big,.kachel,.q,.num,.seg button{font-family:Lex,AH,sans-serif}h1{fon
 main>.big .illu{background:var(--soft);border-radius:16px;padding:5px;width:78px;height:66px}main>.big.hero .illu{background:none}
 .held{padding:4px 18px 14px}.held .illu{max-width:236px}.held b{font-size:1.55rem}.held .i{width:42px;height:42px;padding:8px}.kachel{min-height:122px;padding:12px 14px;gap:6px}.kachel .illu{width:66px;height:55px}
 #fb{scroll-margin-bottom:200px}
+
+.start.s3>:last-child{grid-column:1/-1}
+.kachel.wide{flex-direction:row;align-items:center;min-height:104px}.kachel.wide>span{flex:1}

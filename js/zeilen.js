@@ -1,5 +1,5 @@
 // Aus fotografierten Zeilen wieder ganze Sätze machen
-export const VERBFORM=/^(ist|sind|war|waren|hat|haben|hatte|hatten|wird|werden|wurde|wurden|kann|können|muss|müssen|soll|sollen|darf|dürfen|will|wollen|gibt|gab|floh|rief|ging|kam|fällt|fallen|begann|verlor|stieg|sank|entstand|\p{Ll}{2,}(t|te|ten|en|eln|ern))$/u;
+export const VERBFORM=/^(ist|sind|war|waren|hat|haben|hatte|hatten|wird|werden|wurde|wurden|kann|können|muss|müssen|soll|sollen|darf|dürfen|will|wollen|gibt|gab|floh|rief|ging|kam|fällt|fallen|begann|verlor|stieg|sank|entstand|fiel|fielen|blieb|hielt|ließ|schrieb|starb|trat|traf|lag|stand|sprach|gewann|floss|wuchs|zog|nahm|half|trug|schuf|erfand|bekam|\p{Ll}{2,}(t|te|ten|en|eln|ern))$/u;
 const FUNKT=/^(der|die|das|des|dem|den|ein|eine|einen|einem|einer|eines|und|oder|aber|sowie|als|wie|zu|zum|zur|von|vom|in|im|ins|an|am|ans|auf|aus|bei|beim|mit|nach|vor|über|unter|durch|für|gegen|ohne|um|seit|bis|zwischen|etwa|nur|sehr|dass|weil|wenn|damit|ob|sich|nicht|kein|keine|ihr|ihre|sein|seine|dieser|diese|dieses|jeder|jede|jedes|viele|alle|einige|ca\.|bzw\.|z\.|B\.|the|a|an|of|to|and|in|is|are|with)$/i;
 const NEU=/^(?:[•●▪*–-]\s|\(?\d{1,2}\s*[.)]\s+(?=\S)|[a-h]\s*\)\s|(?:aufgaben?|übung|tipp|hinweis|merke|material|info)\b\s*\d*\s*[:.)]?)/i;
 const PAAR=/^[\p{L}][\p{L} '’()\/.-]{1,40}?(?:\s[-–—]\s|\s?=\s?|:\s|\s→\s)\S/u;
@@ -37,7 +37,7 @@ export function ausBloecken(blocks){
  return o}
 // Nur ganze Sätze taugen als Lernstoff
 export function ganzerSatz(s){const w=wort(s.replace(/[„“"]/g,''));if(!/^[\p{Lu}\d]/u.test(w[0]||'')||!/[.!]$/.test(s.trim())||w.length<3)return false;
- const k=s.replace(/[.!]$/,''),l=wort(k).at(-1);if(FUNKT.test(l)&&!/^(auf|ab|an|aus|ein|mit|nach|vor|zu|um|über|unter|durch|nicht)$/.test(l))return false;
+ const k=s.replace(/[.!]$/,''),l=wort(k).at(-1);if(FUNKT.test(l)&&!/^(auf|ab|an|aus|ein|mit|nach|vor|zu|um|über|unter|durch|nicht)$/.test(l)&&!(l==='sein'&&/\b(kann|können|muss|müssen|soll|sollen|darf|dürfen|wird|werden)\b/.test(k)))return false;
  if(/^(und|oder|sowie|des|dem|zu)$/i.test(w[0]))return false;return wort(k.replace(/[,;:]/g,'')).slice(1).some(x=>/^\p{Ll}/u.test(x)&&VERBFORM.test(x)&&!FUNKT.test(x))||PAAR.test(s)}
 // Lücke nur, wenn genug Satz übrig bleibt
 export const lueckeOk=s=>{const r=wort(s.replace(/_{3,}[.,]?/g,'').replace(/[.,!?„“]/g,''));return r.length>=4&&r.filter(x=>!FUNKT.test(x)&&!/^(er|sie|es|dabei|dort|hier|man)$/i.test(x)&&x.length>2).length>=2};

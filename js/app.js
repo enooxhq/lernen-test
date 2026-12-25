@@ -1,17 +1,17 @@
 import {$,$$,esc,uid,shuffle,de,dayNo,isoDay,todayIso,showDate,check} from './util.js';
 import {icon} from './icons.js';
 import * as DB from './db.js';
-import {PACKS} from './packs.js';
 import {fill,GEN} from './gen.js';
 import * as L from './learn.js';
 import * as M from './make.js';
 import * as T from './audio.js';
 import {bild} from './bilder.js';
+import {quellenAnhaengen} from './quelle.js';
 import {ILLU} from './illu.js';
 import {FEST} from './sprache.js';
 
-const KINDS={q:['Quali','9. Klasse Mittelschule'],r:['Realschule','9. Klasse'],k:['Kinderpflege','Ausbildung'],f:['Andere Klasse','Nur eigene Blätter']};
-const BASE=['Mathe','Deutsch','Englisch','Natur und Technik','Politik und Geschichte','Wirtschaft und Beruf','Religion'];
+const KINDS={q:['Quali','9. Klasse Mittelschule'],r:['Realschule','9. Klasse'],k:['Kinderpflege','Ausbildung'],f:['Lernen','Nur eigene Arbeitsblätter']};
+const BASE=['Mathe','Deutsch','Englisch','Natur und Technik','Politik und Geschichte','Wirtschaft und Beruf','Religion','Sonstiges'];
 const SUB={q:BASE,r:BASE,f:BASE,k:['Pädagogik','Pflege und Gesundheit','Recht und Beruf','Deutsch','Mathe','Politik und Geschichte','Englisch','Religion']};
 const LOOK={Mathe:['#2f6fde','calc'],Deutsch:['#d6453d','pen'],Englisch:['#d99a00','globe'],'Natur und Technik':['#2e9460','flask'],'Politik und Geschichte':['#b8651b','land'],Pädagogik:['#8a56c2','baby'],'Pflege und Gesundheit':['#16919b','heart'],'Recht und Beruf':['#5d6f8f','scale'],'Wirtschaft und Beruf':['#5d6f8f','scale'],Religion:['#8a56c2','books']};
 const look=s=>LOOK[s]||['#5d6f8f','folder'],col=s=>`style="--c:${look(s)[0]}"`;
@@ -26,9 +26,8 @@ async function load(){
  const cur=kv.find(k=>k.id==='aktiv')?.value;S.p=S.profiles.find(p=>p.id===cur)||S.profiles[0]||null;S.lastBackup=kv.find(k=>k.id==='sicherung')?.value||0;
  document.documentElement.classList.toggle('gross',!!S.p?.big);if(!S.p)return;
  const me=x=>x.profile===S.p.id,[t,p,e,g,l,m]=await Promise.all(['topics','prog','exams','grades','log','mocks'].map(DB.all));
- const own=t.filter(me),ov=Object.fromEntries(own.filter(x=>x.kind==='pack').map(x=>[x.tid,x]));
- S.hidden=own.filter(x=>x.hidden);
- S.topics=[...own.filter(x=>x.kind==='sheet').map(x=>({...x,id:x.tid})).sort((a,b)=>b.created-a.created),...PACKS.filter(x=>x.kinds.includes(S.p.kind)).map(x=>ov[x.id]?{...ov[x.id],id:x.id}:x).filter(x=>!x.hidden)];
+ const own=t.filter(me);S.hidden=[];
+ S.topics=own.filter(x=>x.kind==='sheet').map(x=>({...x,id:x.tid})).sort((a,b)=>b.created-a.created);
  S.prog={};p.filter(me).forEach(x=>S.prog[x.item]=x);S.exams=e.filter(me);S.grades=g.filter(me);S.mocks=m.filter(me);S.log={};l.filter(me).forEach(x=>S.log[x.day]=x)}
 const topic=id=>S.topics.find(t=>t.id===id);
 const saveTopic=async t=>{await DB.put('topics',{...t,tid:t.id,id:`${S.p.id}|${t.id}`,profile:S.p.id});const i=S.topics.findIndex(x=>x.id===t.id);i<0?S.topics.unshift(t):S.topics[i]=t};
@@ -78,9 +77,9 @@ let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e
 async function install(){if(bip){bip.prompt();await bip.userChoice;bip=null;return}
  await dialog(`<h1>Auf den Startbildschirm</h1><div class="card"><ul>${(ios?['Öffne diese Seite in Safari.','Tippe unten auf Teilen (Viereck mit Pfeil).','Tippe auf „Zum Home-Bildschirm“.','Öffne die App ab jetzt nur noch dort. Safari und die App speichern getrennt.']:['Öffne das Menü im Browser (drei Punkte).','Tippe auf „App installieren“ oder „Zum Startbildschirm“.','Öffne die App ab jetzt über das neue Symbol.']).map(x=>`<li>${x}</li>`).join('')}</ul></div><button class="btn pri" data-v="1">Verstanden</button>`)}
 function welcome(add){
- show(`${add?bar('Neues Profil','#/mehr'):`<div class="stack" style="padding-top:5vh"><h1>Hallo! Wer lernt hier?</h1><p class="mut">Wähle aus. Du kannst später alles ändern.</p></div>`}
+ show(`${add?bar('Neues Profil','#/mehr'):`<div class="stack" style="padding-top:5vh"><h1>Willkommen!</h1><p class="mut">Du lernst nur mit deinen eigenen Arbeitsblättern. Foto, PDF oder Text hinzufügen, den Rest macht die App.</p></div>`}
  ${!add&&!standalone()&&matchMedia('(pointer:coarse)').matches?`<div class="note stack"><p><b>Zuerst installieren.</b> ${ios?'Sonst kann das iPhone deine Daten nach einiger Zeit löschen.':'Dann findest du die App immer sofort.'}</p><button class="btn" id="inst">${icon('down')} So geht’s</button></div>`:''}
- ${Object.entries(KINDS).map(([k,[a,b]])=>`<button class="big" data-kind="${k}">${ILLU[{q:'kalender',r:'buecher',k:'lesen',f:'foto'}[k]]}<span>${a}<small>${b}</small></span>${icon('next')}</button>`).join('')}
+ <button class="big" data-kind="f">${ILLU.foto}<span>Los geht’s<small>Name und Lernzeit festlegen</small></span>${icon('next')}</button>
  ${add?'':`<button class="btn line" id="res">${icon('up')} Sicherung einspielen</button>`}`,()=>{
   $('#inst')&&($('#inst').onclick=install);$('#res')&&($('#res').onclick=doRestore);
   $$('[data-kind]').forEach(b=>b.onclick=()=>details(b.dataset.kind,add))})}
@@ -90,18 +89,15 @@ function details(kind,add){let min=15;
  <h2>Wie lange willst du am Tag lernen?</h2><div class="seg" id="mn">${[10,15,20,30].map(m=>`<button data-m="${m}" aria-pressed="${m===15}">${m} Min.</button>`).join('')}</div>
  <div class="foot"><button class="btn pri" id="ok">Los geht’s</button></div>`,()=>{
   $('#zb').onclick=()=>welcome(add);$$('#mn button').forEach(b=>b.onclick=()=>{min=+b.dataset.m;$$('#mn button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-  $('#ok').onclick=async()=>{const p={id:'profil|'+uid(),name:$('#nm').value.trim()||KINDS[kind][0],kind,minutes:min,goal:2,created:Date.now(),extra:[]};
+  $('#ok').onclick=async()=>{const p={id:'profil|'+uid(),name:$('#nm').value.trim()||'Ich',kind,minutes:min,goal:2,created:Date.now(),extra:[]};
    await DB.put('kv',p);await DB.put('kv',{id:'aktiv',value:p.id});if(kind==='q')for(const[s,d]of QUALI)await DB.put('exams',{id:uid(),profile:p.id,subject:s,date:d,title:'Quali-Prüfung',topics:[]});
    navigator.storage?.persist?.();await load();go('#/')}})}
 function home(){
- const e=L.nextExams(S.exams)[0],dd=e?isoDay(e.date)-dayNo():0,old=S.topics.some(t=>t.kind==='sheet')&&Date.now()-Math.max(S.lastBackup,S.p.created)>21*864e5;
- const todayN=S.log[dayNo()]?.n||0;
- show(`<div class="bar"><h1 style="font-size:1.55rem">Hallo ${esc(S.p.name)}</h1><button class="ib" data-go="#/mehr" aria-label="Einstellungen">${icon('gear')}</button></div>
- <button class="held" data-go="#/heute">${ILLU.start}<b>Heute lernen ${icon('next')}</b><small>${todayN?`Schon ${todayN} ${todayN===1?'Aufgabe':'Aufgaben'} geschafft`:`Etwa ${S.p.minutes} Minuten`}</small></button>
- <div class="start">${kachel('#/neu','foto','Arbeitsblatt hinzufügen','','t1')}${kachel('#/faecher','buecher','Meine Schulfächer','','t2')}${kachel('#/noten','kalender','Prüfungen und Noten',e?`${esc(e.subject)} ${dd===0?'heute':dd===1?'morgen':`in ${dd} Tagen`}`:'','t3')}${kachel('#/fortschritt','wachsen','Mein Fortschritt','','t4')}</div>
- ${old?`<button class="btn line" data-go="#/mehr">${icon('shield')} Bitte Sicherung machen</button>`:''}`)}
-
-/* ---------- Heute ---------- */
+ const zuletzt=S.topics.map(t=>({t,d:Math.max(0,...t.items.map(i=>S.prog[i.id]?.last||0))})).filter(x=>x.d).sort((a,b)=>b.d-a.d)[0]?.t,todayN=S.log[dayNo()]?.n||0,due=S.topics.reduce((n,t)=>n+t.items.filter(i=>{const q=S.prog[i.id];return q&&q.due<=dayNo()}).length,0);
+ show(`<div class="bar"><h1 style="font-size:1.55rem">Hallo ${esc(S.p.name)}</h1></div>
+ <div class="stack">${zuletzt?kachel('#/thema/'+zuletzt.id,'karten','Zuletzt gelernt',esc(zuletzt.title),'t4').replace('class="kachel','class="kachel wide'):''}${kachel('#/faecher','buecher','Meine Lernunterlagen',S.topics.length?`${S.topics.length} ${S.topics.length===1?'Lernthema':'Lernthemen'}`:'Noch leer','t2').replace('class="kachel','class="kachel wide')}
+ ${kachel('#/heute','wachsen','Heute wiederholen',due?`${due} ${due===1?'Aufgabe':'Aufgaben'} fällig`:todayN?`Schon ${todayN} geschafft`:'Kurze Runde, nur dein Stoff','t3').replace('class="kachel','class="kachel wide')}</div>
+ <div class="foot"><button class="btn pri" data-go="#/neu">${icon('plus')} Arbeitsblatt hinzufügen</button></div>`)}
 const planId=()=>`plan|${S.p.id}|${dayNo()}`;
 async function getPlan(fresh){let p=await DB.get('kv',planId());
  if(p&&!fresh&&p.min===S.p.minutes||p&&!fresh&&p.units.some(u=>u.done))return p;
@@ -111,12 +107,11 @@ async function getPlan(fresh){let p=await DB.get('kv',planId());
 const itemsOf=ids=>{const m=new Map();S.topics.forEach(t=>t.items.forEach(i=>m.set(i.id,{i,t})));return ids.map(x=>m.get(x)).filter(Boolean)};
 async function today(){
  const p=await getPlan(),n=p.units.findIndex(u=>!u.done&&itemsOf(u.items).length),done=p.units.length>0&&n<0;
- if(!S.topics.length){show(`${bar('Heute lernen')}<div class="card"><p>Noch gibt es nichts zu lernen. Füge zuerst ein Arbeitsblatt hinzu.</p></div><button class="btn pri" data-go="#/neu">${icon('camera')} Arbeitsblatt hinzufügen</button>`);return}
+ if(!S.topics.length){show(`${bar('Heute wiederholen')}<div class="card"><p>Noch gibt es nichts zu lernen. Füge zuerst ein Arbeitsblatt hinzu.</p></div><button class="btn pri" data-go="#/neu">${icon('camera')} Arbeitsblatt hinzufügen</button>`);return}
  const e=L.nextExams(S.exams).find(e=>isoDay(e.date)-dayNo()<=14);
- show(`${bar('Heute lernen')}${done?`<div class="note ok"><b>Für heute geschafft.</b> Morgen geht es weiter.</div>`:''}
- ${e?`<button class="big heft" ${col(e.subject)} data-go="#/pruefung/${e.id}">${icon('target')}<span>${esc(e.subject)} ${isoDay(e.date)-dayNo()===0?'heute':`in ${isoDay(e.date)-dayNo()} ${isoDay(e.date)-dayNo()===1?'Tag':'Tagen'}`}<small>Gezielt vorbereiten</small></span>${icon('next')}</button>`:''}
+ show(`${bar('Heute wiederholen')}${done?`<div class="note ok"><b>Für heute geschafft.</b> Morgen geht es weiter.</div>`:''}
+
  ${p.units.map((u,k)=>{const t=u.topic&&topic(u.topic),c=itemsOf(u.items).length;return c?`<button class="big ${t?'heft':''}" ${t?col(t.subject):''} data-u="${k}">${icon(u.done?'check':u.kind==='rep'?'repeat':look(t?.subject)[1])}<span>${esc(t?t.title:u.title)}<small>${u.done?'Fertig':`${t?esc(t.subject)+' · ':''}${c} Aufgaben · etwa ${Math.max(2,Math.round(c*.7))} Min.`}</small></span>${icon('next')}</button>`:''}).join('')}
- <div class="start">${fehler().length?kachel('#/fehler','fehler','Meine Fehler üben',`${fehler().length} ${fehler().length===1?'Aufgabe':'Aufgaben'}`,'t1'):''}${kachel('#/hoeren','hoeren','Nur zuhören','','t2')}${kachel('#/karten','karten','Karteikarten','','t4')}</div>
  <div class="foot">${done?`<button class="btn soft" id="more">Noch eine Runde</button>`:`<button class="btn pri" id="st">Jetzt starten</button>`}</div>`,()=>{
   const start=k=>{const u=p.units[k];session(itemsOf(u.items),{title:u.title,intro:u.kind==='neu'?topic(u.topic):null,back:'#/heute',done:async()=>{u.done=true;await DB.put('kv',p)}})};
   $$('[data-u]').forEach(b=>b.onclick=()=>start(+b.dataset.u));$('#st')&&($('#st').onclick=()=>start(n));$('#more')&&($('#more').onclick=async()=>{await getPlan(true);today()})})}
@@ -195,27 +190,26 @@ function add(){draft=null;
  show(`${bar('Arbeitsblatt hinzufügen')}${''}<label class="big hero" style="cursor:pointer;background:#ffe3d6">${ILLU.foto}<span>Foto machen<small>Blatt flach hinlegen, gutes Licht</small></span><input class="vh" type="file" accept="image/*" capture="environment" id="cam"></label>
  <label class="big" style="cursor:pointer">${icon('image')}<span>Fotos auswählen</span><input class="vh" type="file" accept="image/*" multiple id="gal"></label>
  <label class="big" style="cursor:pointer">${icon('file')}<span>PDF auswählen</span><input class="vh" type="file" accept="application/pdf,.pdf" id="pdf"></label>
+ <label class="big" style="cursor:pointer">${icon('file')}<span>Word auswählen</span><input class="vh" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" id="doc"></label>
  <button class="big" id="txt">${icon('type')}<span>Text eintippen</span></button>
- <label class="btn line" style="cursor:pointer;flex-direction:row">${icon('up')} Lernpaket öffnen<input class="vh" type="file" accept=".json,application/json" id="pak"></label>
- <p class="mut small">Alles bleibt auf deinem Gerät. Nichts wird hochgeladen.</p>`,()=>{
-  for(const i of['cam','gal','pdf'])$('#'+i).onchange=e=>e.target.files.length&&read([...e.target.files]);
+  <p class="mut small">Alles bleibt auf deinem Gerät. Nichts wird hochgeladen.</p>`,()=>{
+  for(const i of['cam','gal','pdf','doc'])$('#'+i).onchange=e=>e.target.files.length&&read([...e.target.files]);
   $('#txt').onclick=()=>{draft={pages:[{text:'',conf:100}]};review()};
-  $('#pak').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());if(j.app!=='lernpaket'||!Array.isArray(j.topic?.items))throw 0;const s=x=>String(x??'').slice(0,4000),id=uid();
-   const t={id,kind:'sheet',created:Date.now(),subject:s(j.topic.subject)||'Mathe',title:s(j.topic.title)||'Lernpaket',text:s(j.topic.text),summary:(j.topic.summary||[]).map(s),simple:(j.topic.simple||[]).map(s),example:s(j.topic.example),...(Array.isArray(j.topic.glossar)?{glossar:j.topic.glossar.slice(0,8).map(g=>[s(g[0]),s(g[1])])}:{}),...(/^p-\w+$/.test(j.topic.base)?{base:j.topic.base}:{}),items:j.topic.items.slice(0,200).filter(i=>i.type==='gen'?GEN[i.g]:['card','mc','input','task'].includes(i.type)&&i.q).map((i,k)=>i.type==='gen'?{id:`${id}-${k}`,type:'gen',g:i.g}:({id:`${id}-${k}`,type:i.type,q:s(i.q),a:s(i.a),ex:s(i.ex),...(i.opts?{opts:i.opts.map(s)}:{}),...(i.alt?{alt:i.alt.map(s)}:{}),...(i.tol?{tol:+i.tol}:{}),...(i.luecke?{luecke:1}:{}),...(i.tf?{tf:1}:{}),...(i.stelle?{stelle:1}:{})})),images:[]};
-   await saveTopic(t);toast('Lernpaket geöffnet');go('#/thema/'+id)}catch{toast('Das ist kein Lernpaket.')}}})}
+})}
 const smallBlob=async(O,f,rot)=>{const c=await O.toCanvas(f,rot,1400);return new Promise(o=>c.toBlob(o,'image/jpeg',.75))};
 async function read(files){let stop=false;const had=draft?.pages||[];
  show(`<div class="stack center" style="margin:auto;width:100%;max-width:360px"><h1>Ich lese dein Blatt</h1><div class="meter" style="width:100%"><i id="pb" style="width:3%"></i></div><p class="mut" id="pt">Das dauert ein paar Sekunden.</p><button class="btn" id="ab">Abbrechen</button></div>`);
- const O=await import('./ocr.js').catch(()=>null);if(!O){toast('Bitte einmal mit Internet öffnen.');return add()}
+ const nurWord=files.every(f=>/\.docx$/i.test(f.name)),O=nurWord?{stopOcr(){}}:await import('./ocr.js').catch(()=>null);if(!O){toast('Bitte einmal mit Internet öffnen.');return add()}
  leave=()=>{stop=true;O.stopOcr();leave=null};$('#ab').onclick=()=>{leave&&leave();had.length?review():add()};
  const pages=[],pb=(k,p)=>{const e=$('#pb');if(e){e.style.width=Math.max(3,(k+p)/files.length*100)+'%';if(files.length>1)$('#pt').textContent=`Seite ${k+1} von ${files.length}`}};
  try{for(let k=0;k<files.length;k++){const f=files[k];
-  if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){let r=await O.readPdf(f,{onProgress:p=>pb(k,p)});r.pages.forEach(p=>pages.push(p));if(r.cut)toast(`Es wurden die ersten 12 von ${r.cut} Seiten gelesen.`)}
+  if(/\.docx$/i.test(f.name)){(await (await import('./docx.js')).readDocx(f)).forEach(t=>pages.push({text:t,conf:100,orig:f}))}
+  else if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){let r=await O.readPdf(f,{onProgress:p=>pb(k,p)});r.pages.forEach(p=>pages.push({...p,orig:f}));if(r.cut)toast(`Es wurden die ersten 12 von ${r.cut} Seiten gelesen.`)}
   else{let r=await O.readImage(f,{onProgress:p=>pb(k,p)});
    if(M.guessSubject(r.text,SUB.q).subject==='Englisch'&&r.text.length>40){const r2=await O.readImage(f,{rot:r.rot,lang:'deu+eng',onProgress:p=>pb(k,p)});if(r2.conf>=r.conf-2)r=r2}
    pages.push({...r,file:f,blob:await smallBlob(O,f,r.rot)})}
   if(stop)return}}
- catch(e){if(stop)return;leave=null;console.error(e);toast(e?.message&&/Bild|PDF/.test(e.message)?e.message:'Das Lesen hat nicht geklappt. Bitte noch einmal.');return had.length?review():add()}
+ catch(e){if(stop)return;leave=null;console.error(e);toast(e?.message&&/Bild|PDF|Word|docx/.test(e.message)?e.message:'Das Lesen hat nicht geklappt. Bitte noch einmal.');return had.length?review():add()}
  leave=null;pages.forEach(p=>p.text=M.cleanText(p.text));draft={...draft,pages:[...had,...pages]};review()}
 function review(){
  const text=draft.text??draft.pages.map(p=>p.text).filter(Boolean).join('\n\n'),g=M.guessSubject(text,subjects()),conf=Math.min(...draft.pages.map(p=>p.conf)),sub=draft.subject||g.subject,imgs=draft.pages.filter(p=>p.blob),typed=!imgs.length;
@@ -227,45 +221,53 @@ function review(){
  <label>Thema<input id="ti" maxlength="60" value="${esc(draft.title??(text?M.guessTitle(text):''))}"></label>
  <label>Fach${!g.sure&&!typed&&!draft.subject?' (bitte prüfen)':''}<select id="su">${subjects().map(s=>`<option ${s===sub?'selected':''}>${esc(s)}</option>`).join('')}<option value="+">Anderes Fach …</option></select></label>
  <label class="btn line" style="flex-direction:row;cursor:pointer">${icon('plus')} Weitere Seite<input class="vh" type="file" accept="image/*,application/pdf" multiple id="mo"></label>
- <div class="foot"><button class="btn pri" id="mk">${icon('check')} Lerninhalte erstellen</button></div>`,()=>{
+ <div class="foot"><button class="btn pri" id="mk">${icon('check')} Lernmaterial erstellen</button></div>`,()=>{
   const keep=()=>{draft.text=$('#tx').value;draft.title=$('#ti').value;draft.subject=$('#su').value};
   $('#su').onchange=async e=>{if(e.target.value!=='+'){keep();return}const n=(await askText('Neues Fach','Wie heißt das Fach?')||'').trim();if(n){S.p.extra=[...new Set([...(S.p.extra||[]),n])];await saveP();draft.text=$('#tx').value;draft.title=$('#ti').value;draft.subject=n}else draft.subject=sub;review()};
   if(typed)$('#tx').onchange=()=>{const v=$('#tx').value;if(!$('#ti').value&&v)$('#ti').value=M.guessTitle(v);if(!draft.subject&&v){const s=M.guessSubject(v,subjects());if(s.sure)$('#su').value=s.subject}};
   $('#mo').onchange=e=>{if(!e.target.files.length)return;keep();const t=draft.text,n=draft.pages.length,old=draft;read([...e.target.files]).then(()=>{if(draft.pages.length>n){draft.text=[t,...draft.pages.slice(n).map(p=>p.text)].filter(Boolean).join('\n\n');draft.title=old.title;draft.subject=old.subject;review()}})};
-  $$('[data-im]').forEach(b=>b.onclick=async()=>{const p=imgs[+b.dataset.im],r=await dialog(`<img src="${urls[+b.dataset.im]}" alt="Foto vom Blatt">${p.file?`<button class="btn" data-v="rot">${icon('rotate')} Drehen und neu lesen</button>`:''}<button class="btn no" data-v="del">${icon('trash')} Seite entfernen</button><button class="btn pri" data-v="">Schließen</button>`);
+  $$('[data-im]').forEach(b=>b.onclick=async()=>{const p=imgs[+b.dataset.im],r=await dialog(`<img src="${urls[+b.dataset.im]}" alt="Foto vom Blatt">${p.file?`<button class="btn" data-v="rot">${icon('rotate')} Drehen und neu lesen</button>`:''}<div class="row" style="gap:8px"><button class="btn" data-v="up">${icon('back')} Nach vorn</button><button class="btn" data-v="dn">Nach hinten ${icon('next')}</button></div><button class="btn no" data-v="del">${icon('trash')} Seite entfernen</button><button class="btn pri" data-v="">Schließen</button>`);
+   if(r==='up'||r==='dn'){const k0=draft.pages.indexOf(p),k1=k0+(r==='up'?-1:1);if(k1>=0&&k1<draft.pages.length){const joined=draft.pages.map(x=>x.text).filter(Boolean).join('\n\n');keep();const unveraendert=draft.text.trim()===joined.trim();[draft.pages[k0],draft.pages[k1]]=[draft.pages[k1],draft.pages[k0]];if(unveraendert)delete draft.text;else toast('Seite verschoben. Dein geänderter Text bleibt, wie er ist.')}review()}
    if(r==='del'){draft.pages=draft.pages.filter(x=>x!==p);if(!draft.pages.length)return add();delete draft.text;review()}
    if(r==='rot'){toast('Ich lese noch einmal …');const O=await import('./ocr.js'),x=await O.readImage(p.file,{rot:((p.rot||0)+90)%360});Object.assign(p,x,{text:M.cleanText(x.text)});p.blob=await smallBlob(O,p.file,p.rot);delete draft.text;delete draft.title;review()}});
   $('#mk').onclick=async()=>{keep();if(draft.text.trim().length<10){toast('Es fehlt noch Text.');return}$('#mk').disabled=true;
-   const id=uid(),images=[];for(const p of draft.pages)if(p.blob){const iid=uid();await DB.put('images',{id:iid,topic:id,profile:S.p.id,type:'image/jpeg',data:await p.blob.arrayBuffer()});images.push(iid)}
-   const text=draft.text.trim(),t={id,kind:'sheet',created:Date.now(),subject:draft.subject,title:draft.title.trim()||'Arbeitsblatt',text,images,...M.withPack(M.makeItems(text,draft.subject),M.findPack(text,draft.subject,PACKS.filter(x=>x.kinds.includes(S.p.kind))),id)};
+   const made=M.makeItems(draft.text.trim(),draft.subject),nrm=x=>x.toLowerCase().replace(/[ \t\n]+/g,' ').trim(),dup=S.topics.find(t=>nrm(t.text||'')===nrm(draft.text)),nq=made.items.filter(i=>i.type!=='task').length;
+   if(nq<1){$('#mk').disabled=false;await dialog(`<h1>Zu wenig Inhalt</h1><p>Aus diesem Blatt kann ich nicht genug sichere Fragen machen. Das liegt meist an der Texterkennung oder daran, dass zu wenig Text da ist.</p><p>Bitte prüfe den Text oben: Fehler ausbessern, Teile ergänzen, oder das Blatt gerade und hell neu fotografieren.</p><button class="btn pri" data-v="">Verstanden</button>`);return}
+   if(dup){$('#mk').disabled=false;const r=await dialog(`<h1>Schon vorhanden</h1><p>Dieses Blatt hast du schon als „${esc(dup.title)}“ hinzugefügt. Ich lege es nicht doppelt an.</p><button class="btn pri" data-v="open">Vorhandenes öffnen</button><button class="btn" data-v="">Zurück</button>`);if(r==='open'){draft=null;go('#/thema/'+dup.id)}return}
+   const id=uid(),images=[],files=[];for(const f of new Set(draft.pages.map(p=>p.orig).filter(Boolean))){const fid=uid();await DB.put('images',{id:fid,topic:id,profile:S.p.id,type:f.type||'application/octet-stream',name:f.name,data:await f.arrayBuffer()});files.push(fid)}
+   for(const p of draft.pages)if(p.blob){const iid=uid();await DB.put('images',{id:iid,topic:id,profile:S.p.id,type:'image/jpeg',data:await p.blob.arrayBuffer()});images.push(iid)}
+   const text=draft.text.trim(),t={id,kind:'sheet',created:Date.now(),subject:draft.subject,title:draft.title.trim()||'Arbeitsblatt',text,images,files,pageCount:draft.pages.length,...made,items:quellenAnhaengen(made.items,draft.pages.map(p=>p.text||''))};
    await saveTopic(t);voicePrep(t);navigator.storage?.persist?.();draft=null;import('./ocr.js').then(o=>o.stopOcr()).catch(()=>{});go('#/thema/'+id)}})}
 
 /* ---------- Fächer und Themen ---------- */
 function subjectsView(){
- show(`${bar('Meine Schulfächer')}${subjects().map(s=>{const ts=S.topics.filter(t=>t.subject===s);return`<button class="big heft" ${col(s)} data-go="#/fach/${encodeURIComponent(s)}">${icon(look(s)[1])}<span>${esc(s)}<small>${ts.length?`${ts.length} ${ts.length===1?'Thema':'Themen'}`:'Noch leer'}</small></span>${icon('next')}</button>`}).join('')}<button class="btn line" id="nf">${icon('plus')} Fach hinzufügen</button>`,()=>$('#nf').onclick=async()=>{const n=(await askText('Neues Fach','Wie heißt das Fach?')||'').trim();if(n){S.p.extra=[...new Set([...(S.p.extra||[]),n])];await saveP();subjectsView()}})}
+ const old=S.topics.length&&Date.now()-Math.max(S.lastBackup,S.p.created)>21*864e5;
+ show(`${bar('Meine Lernunterlagen')}${S.topics.length?S.topics.map(t=>`<button class="big heft" ${col(t.subject)} data-go="#/thema/${t.id}">${icon(look(t.subject)[1])}<span>${esc(t.title)}<small>${esc(t.subject)} · ${LV[L.level(t,S.prog).level][1]}</small></span>${icon('next')}</button>`).join(''):`<div class="card"><p>Noch nichts da. Füge ein Arbeitsblatt hinzu: Foto, PDF oder Text.</p></div>`}
+ ${old?`<div class="note">Bitte mache bald eine Sicherung (Einstellungen).</div>`:''}
+ <button class="btn line" data-go="#/mehr">${icon('gear')} Einstellungen und Sicherung</button>
+ <div class="foot"><button class="btn pri" data-go="#/neu">${icon('plus')} Arbeitsblatt hinzufügen</button></div>`)}
 function subjectView(s){const ts=S.topics.filter(t=>t.subject===s),own=ts.filter(t=>t.kind==='sheet'),pk=ts.filter(t=>t.kind==='pack');
  const row=t=>`<button class="big heft" ${col(s)} data-go="#/thema/${t.id}"><span>${esc(t.title)}<small>${LV[L.level(t,S.prog).level][1]} · ${t.items.length} Aufgaben</small></span>${icon('next')}</button>`;
  show(`${bar(s,'#/faecher')}${ts.length?'':`<div class="card"><p>Hier ist noch nichts. Füge dein erstes Blatt hinzu.</p></div>`}${own.length?`<h2>Meine Blätter</h2>${own.map(row).join('')}`:''}${pk.length?`<h2>Fertige Themen</h2>${pk.map(row).join('')}`:''}<button class="btn line" data-go="#/neu">${icon('camera')} Arbeitsblatt hinzufügen</button>${ts.flatMap(t=>t.items).length>=8?`<button class="btn" id="mo">${icon('clock')} Probeprüfung ${esc(s)}</button>`:''}`,()=>$('#mo')&&($('#mo').onclick=()=>mockSetup(ts,s,'#/fach/'+encodeURIComponent(s))))}
 async function mockSetup(ts,s,back){const n=await dialog(`<h1>Probeprüfung ${esc(s)}</h1><p>Wie in echt: mit Zeit und ohne Hilfe. Am Ende siehst du deine Fehler mit Erklärung.</p><button class="btn pri" data-v="10">10 Aufgaben · 15 Min.</button><button class="btn" data-v="20">20 Aufgaben · 30 Min.</button><button class="btn line" data-v="">Abbrechen</button>`);if(n)startMock(ts,s,+n,back)}
 async function topicView(id){const t=topic(id);if(!t)return go('#/faecher');
- const L1=L.level(t,S.prog),by=ty=>t.items.filter(i=>ty.includes(i.type)),cards=by(['card']),quiz=by(['mc','input','gen']),tasks=by(['task']),bk='#/fach/'+encodeURIComponent(t.subject),here='#/thema/'+id;
+ const L1=L.level(t,S.prog),by=ty=>t.items.filter(i=>ty.includes(i.type)),cards=by(['card']),quiz=by(['mc','input','gen','task']),tasks=by(['task']),bk='#/faecher',here='#/thema/'+id;
  const lst=(a)=>a.map(i=>({i,t})),own=t.kind==='sheet';
  const fe=fehler(t),neu=own&&!L1.seen;
  show(`${bar(t.title,bk)}<div class="row" style="gap:8px"><p class="tag fix">${esc(t.subject)}</p>${tagOf(L1.level).replace('class="tag','class="fix tag')}<span></span></div>
- ${neu?`<div class="note ok"><b>Dein Lernpaket ist fertig.</b> Fang am besten mit „Verstehen“ an.</div>`:''}
- <div class="start">${kachel('#/lesen/'+id,'lesen','Verstehen','Kurz und einfach erklärt','t6')}${cards.length?kachel('#/karten/'+id,'karten','Karteikarten',cards.length===1?'1 Karte':cards.length+' Karten','t4'):''}${quiz.length?kachel('','quiz','Quiz',quiz.length===1?'1 Frage':quiz.length+' Fragen','t1','z'):''}${t.items.length||t.summary.length?kachel('#/hoeren/'+id,'hoeren','Hörlektion','Anhören und mitdenken','t2'):''}${tasks.length?kachel('','ueben','Übungsaufgaben',tasks.length===1?'1 Aufgabe':tasks.length+' Aufgaben','t3','u'):''}${fe.length?kachel('#/fehler/'+id,'fehler','Meine Fehler',fe.length+' zum Wiederholen','t5'):''}</div>
- ${t.items.length?'':`<div class="note">Aus diesem Text konnte ich keine guten Fragen bauen. Nutze die KI-Hilfe oder schreibe unter „Korrigieren“ eigene Karten.</div>`}
- ${own&&!t.ai?`<div class="card"><b>${icon('spark')} Noch mehr herausholen</b><p>Eine KI-App kann das Blatt ausführlicher erklären. Das kostet nichts.</p><button class="btn soft" id="ai">So geht’s</button></div>`:''}
- <details><summary>Mehr</summary><div class="stack">${t.images?.length?`<button class="btn" id="im">${icon('image')} Blatt ansehen</button>`:''}<button class="btn" id="ed">${icon('edit')} Korrigieren</button>${own&&t.ai?`<button class="btn" id="ai">${icon('spark')} KI-Hilfe noch einmal</button>`:''}<button class="btn" id="sh">${icon('share')} Als Lernpaket teilen</button><button class="btn no" id="dl">${icon('trash')} ${own?'Löschen':'Ausblenden'}</button></div></details>
- ${t.items.length?`<div class="foot"><button class="btn pri" id="go">Jetzt lernen</button></div>`:''}`,()=>{
+ ${neu?`<div class="note ok"><b>Fertig.</b> Alles wurde nur aus deinem Blatt gemacht.</div>`:''}
+ <div class="start">${cards.length?kachel('#/karten/'+id,'karten','Karteikarten',cards.length===1?'1 Karte':cards.length+' Karten','t4'):''}${quiz.length?kachel('','quiz','Quiz',quiz.length===1?'1 Frage':quiz.length+' Fragen','t1','z'):''}${t.summary.length||t.items.length?kachel('#/hoeren/'+id,'hoeren','Audio','Anhören und mitdenken','t2'):''}${t.summary.length?kachel('#/lesen/'+id,'lesen','Zusammenfassung','Das Wichtigste kurz','t6'):''}</div>
+ ${t.items.length?'':`<div class="note">Aus diesem Text konnte ich keine guten Fragen bauen. Schreibe unter „Korrigieren“ eigene Karten.</div>`}
+ <details><summary>Mehr</summary><div class="stack">${t.images?.length?`<button class="btn" id="im">${icon('image')} Blatt ansehen</button>`:''}${t.files?.length?`<button class="btn" id="og">${icon('file')} Originaldatei öffnen</button>`:''}<button class="btn" id="ed">${icon('edit')} Korrigieren</button><button class="btn no" id="dl">${icon('trash')} ${own?'Löschen':'Ausblenden'}</button></div></details>
+ `,()=>{
   const S1=(a,o={})=>session(a,{back:here,title:t.title,...o});
   $('#go')&&($('#go').onclick=()=>{const due=i=>{const p=S.prog[i.id];return p?(L.isWeak(p)?0:p.due<=dayNo()?1:3):2},a=[...t.items].map((i,k)=>({i,k})).sort((a,b)=>due(a.i)-due(b.i)||a.k-b.k).slice(0,10).map(x=>x.i);S1(lst(a),{intro:L1.seen?null:t})});
 $('#z')&&($('#z').onclick=()=>S1(lst(shuffle(quiz).sort((a,b)=>stufeSort(a)-stufeSort(b)).slice(0,12))));$('#u')&&($('#u').onclick=()=>S1(lst(tasks)));
-  $('#ai')&&($('#ai').onclick=()=>aiView(t));$('#ed').onclick=()=>go('#/bearbeiten/'+id);
+$('#ed').onclick=()=>go('#/bearbeiten/'+id);
+  $('#og')&&($('#og').onclick=async()=>{for(const i of t.files){const x=await DB.get('images',i);if(x){const u=URL.createObjectURL(new Blob([x.data],{type:x.type}));const a=document.createElement('a');a.href=u;a.download=x.name||'Original';a.target='_blank';a.click();setTimeout(()=>URL.revokeObjectURL(u),6e4)}}});
   $('#im')&&($('#im').onclick=async()=>{const b=(await Promise.all(t.images.map(i=>DB.get('images',i)))).filter(Boolean),u=b.map(x=>URL.createObjectURL(new Blob([x.data],{type:x.type})));await dialog(`${u.map(x=>`<img src="${x}" alt="Arbeitsblatt">`).join('')}<button class="btn pri" data-v="">Schließen</button>`);u.forEach(URL.revokeObjectURL)});
-  $('#sh').onclick=()=>shareFile(`Lernpaket-${t.title.replace(/[^\p{L}\d]+/gu,'-')}.json`,JSON.stringify({app:'lernpaket',v:1,topic:{subject:t.subject,title:t.title,text:t.text||'',summary:t.summary,simple:t.simple,example:t.example,base:t.base,glossar:t.glossar,items:t.items}}),'application/json',t.title);
   $('#dl').onclick=async()=>{if(!await ask(own?'Blatt löschen?':'Thema ausblenden?',own?'Das Blatt und alle Aufgaben werden gelöscht. Das geht nicht zurück.':'Du kannst es in den Einstellungen wieder einblenden.',own?'Löschen':'Ausblenden','no'))return;
-   if(own){for(const i of t.images||[])await DB.del('images',i);for(const i of t.items)await DB.del('prog',`${S.p.id}|${i.id}`);await DB.del('topics',`${S.p.id}|${id}`)}else await saveTopic({...t,hidden:true});await load();go(bk)}})}
+   if(own){for(const i of [...(t.images||[]),...(t.files||[])])await DB.del('images',i);for(const i of t.items)await DB.del('prog',`${S.p.id}|${i.id}`);await DB.del('topics',`${S.p.id}|${id}`)}else await saveTopic({...t,hidden:true});await load();go(bk)}})}
 function aiView(t){const pr=M.aiPrompt(t,S.p.kind);
  dialog(`<h1>Bessere Erklärungen</h1>
  <div class="card"><b>1. Text kopieren</b><button class="btn soft" id="c1">${icon('copy')} Kopieren</button></div>
@@ -275,7 +277,7 @@ function aiView(t){const pr=M.aiPrompt(t,S.p.kind);
   $('#c1',d).onclick=async()=>{const ok=await copy(pr);$('#c1',d).innerHTML=ok?icon('check')+' Kopiert':'Kopieren ging nicht'};
   $('#c2',d).onclick=async()=>{try{$('#av',d).value=await navigator.clipboard.readText()}catch{$('#av',d).focus();toast('Lange ins Feld tippen, dann „Einfügen“.')}};
   $('#c3',d).onclick=async()=>{try{const r=M.parseAi($('#av',d).value,t.text),keep=t.items.filter(i=>i.type==='input'||i.type==='gen'||i.type==='card'||(i.type==='mc'&&!r.items.some(x=>x.type==='mc'))||(i.type==='task'&&!r.items.some(x=>x.type==='task'))),qs=new Set(r.items.map(i=>i.q));
-   await saveTopic({...t,ai:true,summary:r.summary.length?r.summary:t.summary,simple:r.simple.length?r.simple:t.simple,example:r.example||t.example,items:[...r.items,...keep.filter(i=>!qs.has(i.q))]});close();voicePrep(topic(t.id));toast(r.weg?`Gespeichert. ${r.weg} falsche ${r.weg===1?'Aufgabe':'Aufgaben'} aussortiert.`:'Gespeichert. KI kann Fehler machen, schau kurz drüber.');topicView(t.id)}catch(e){$('#ae',d).textContent=e.message}}})}
+   await saveTopic({...t,ai:true,summary:r.summary.length?r.summary:t.summary,simple:r.simple.length?r.simple:t.simple,example:r.example||t.example,items:[...r.items,...keep.filter(i=>!qs.has(i.q))]});close();voicePrep(topic(t.id));toast(r.abgelehnt.length?`Gespeichert. ${r.abgelehnt.length} unsichere Fragen ausgelassen.`:'Gespeichert. Bitte prüfe die Fragen.');topicView(t.id)}catch(e){$('#ae',d).textContent=e.message}}})}
 function editView(id){const t=topic(id);if(!t)return go('#/faecher');let items=structuredClone(t.items);const name={card:'Karteikarte',mc:'Quizfrage',input:'Frage mit Eingabe',task:'Aufgabe',gen:'Rechenaufgabe mit neuen Zahlen'};
  const line=(i,k)=>`<div class="card" data-k="${k}"><div class="row"><b>${name[i.type]}</b><button class="ib fix" data-x aria-label="Entfernen">${icon('trash')}</button></div>${i.type==='gen'?`<p class="mut">${esc(fill(i).q)}</p>`:`<label>Frage<textarea data-f="q" style="min-height:80px">${esc(i.q)}</textarea></label><label>${i.type==='mc'?'Richtige Antwort':'Antwort'}<textarea data-f="a" style="min-height:60px">${esc(i.a)}</textarea></label>${i.type==='mc'?`<label>Falsche Antworten (eine pro Zeile)<textarea data-f="w" style="min-height:80px">${esc(i.opts.filter(o=>o!==i.a).join('\n'))}</textarea></label>`:''}<label>Erklärung<textarea data-f="ex" style="min-height:60px">${esc(i.ex)}</textarea></label>`}</div>`;
  show(`${bar('Korrigieren','#/thema/'+id)}<label>Thema<input id="ti" maxlength="60" value="${esc(t.title)}"></label><label>Fach<select id="su">${subjects().map(s=>`<option ${s===t.subject?'selected':''}>${esc(s)}</option>`).join('')}</select></label>
@@ -284,7 +286,7 @@ function editView(id){const t=topic(id);if(!t)return go('#/faecher');let items=s
  <h2>Aufgaben</h2><div id="il" class="stack">${items.map(line).join('')}</div><button class="btn line" id="ac">${icon('plus')} Eigene Karteikarte</button><div class="foot"><button class="btn pri" id="sv">Speichern</button></div>`,()=>{
   const wire=()=>$$('[data-x]').forEach(b=>b.onclick=()=>b.closest('[data-k]').remove());wire();
   $('#ac').onclick=()=>{items.push({id:`${id}-e${uid()}`,type:'card',q:'',a:'',ex:''});$('#il').insertAdjacentHTML('beforeend',line(items.at(-1),items.length-1));wire();$('#il').lastElementChild.querySelector('textarea').focus()};
-  $('#nw')&&($('#nw').onclick=async()=>{if(!await ask('Aufgaben neu erstellen?','Die jetzigen Aufgaben, die Zusammenfassung und die Erklärungen werden ersetzt.','Neu erstellen'))return;const text=$('#tx').value.trim(),su=$('#su').value;await saveTopic({...t,title:$('#ti').value.trim()||t.title,subject:su,text,ai:false,base:undefined,...M.withPack(M.makeItems(text,su),M.findPack(text,su,PACKS.filter(x=>x.kinds.includes(S.p.kind))),uid())});toast('Neu erstellt');editView(id)});
+  $('#nw')&&($('#nw').onclick=async()=>{if(!await ask('Aufgaben neu erstellen?','Die jetzigen Aufgaben, die Zusammenfassung und die Erklärungen werden ersetzt.','Neu erstellen'))return;const text=$('#tx').value.trim(),su=$('#su').value;await saveTopic({...t,title:$('#ti').value.trim()||t.title,subject:su,text,ai:false,base:undefined,...M.makeItems(text,su)});toast('Neu erstellt');editView(id)});
   $('#sv').onclick=async()=>{const out=[];for(const c of $$('#il [data-k]')){const i=items[+c.dataset.k];if(i.type!=='gen'){const v=f=>$(`[data-f=${f}]`,c)?.value.trim()||'',a=v('a');if(!v('q'))continue;i.q=v('q');if(i.alt&&a!==i.a)i.alt=[a];i.a=a;i.ex=v('ex');if(i.type==='mc'){const w=v('w').split('\n').map(x=>x.trim()).filter(x=>x&&x!==a);if(!w.length||!a)i.type='card',delete i.opts;else i.opts=[a,...new Set(w)]}}out.push(i)}
    const ls=(s,r)=>$(s).value.split(r).map(x=>x.trim()).filter(Boolean);await saveTopic({...t,title:$('#ti').value.trim()||t.title,subject:$('#su').value,summary:ls('#sm',/\n/),simple:ls('#si',/\n\s*\n/),example:$('#ex').value.trim(),...(t.kind==='sheet'?{text:$('#tx').value}:{}),items:out});toast('Gespeichert');go('#/thema/'+id)}})}
 
@@ -325,7 +327,7 @@ function examView(id){const e=S.exams.find(x=>x.id===id);if(!e)return go('#/note
 const stufeSort=i=>{const p=S.prog[i.id];return(p?(L.isWeak(p)?0:p.box+2):1)+(i.tf?.4:0)+(i.luecke?.5:0)};
 const markiere=(s,t)=>{let h=esc(s);const w=[...new Set(t.items.filter(i=>i.type==='mc'&&(i.luecke||/Begriff/.test(i.q))&&/^\p{Lu}[\p{L}-]{3,}$/u.test(i.a)).map(i=>i.a))].filter(x=>s.includes(x)).slice(0,2);for(const x of w)h=h.replace(new RegExp(`(^|[^\\p{L}>])(${x})(?=[^\\p{L}]|$)`,'u'),'$1<mark>$2</mark>');return h};
 function readView(id){const t=topic(id);if(!t)return go('#/faecher');
- show(`${bar('Verstehen','#/thema/'+id)}<h2 style="font-size:1.35rem;margin:0">${esc(t.title)}</h2>
+ show(`${bar('Zusammenfassung','#/thema/'+id)}<h2 style="font-size:1.35rem;margin:0">${esc(t.title)}</h2>
  ${t.summary.length?`<div class="card" ${col(t.subject)}><div class="row"><h2 style="margin:0">Das Wichtigste</h2>${spk(t.summary.join('\n'),t.subject)}</div><ul>${t.summary.map(s=>`<li>${markiere(s,t)}</li>`).join('')}</ul></div>`:''}
  ${t.base&&topic(t.base)?`<p class="mut small">Dazu passt: ${esc(topic(t.base).title)}. Bild und Erklärung kommen von dort.</p>`:''}${bild(t)}${t.example?`<div class="note"><b>Beispiel</b><br>${esc(t.example)}</div>`:''}
  ${t.glossar?.length?`<div class="card"><h2 style="margin:0">Schwere Wörter</h2>${t.glossar.map(([w,e])=>`<p><b>${esc(w)}</b><br>${esc(e)}</p>`).join('')}</div>`:''}
@@ -354,7 +356,7 @@ function listenView(id){const t=id&&topic(id);let ts=t?[t]:[];
   P('Thema',x.title);x.summary.forEach(y=>P('Das Wichtigste',y));if(x.simple[0]){st.push({t:x,h:'Ganz einfach',text:FEST[9],hide:1});P('Ganz einfach',x.simple[0])}if(x.example){st.push({t:x,h:'Beispiel',text:FEST[8],hide:1});P('Beispiel',x.example)}
   if(qs.length)st.push({t:x,h:'Fragen',text:FEST[5]});qs.forEach(i=>{P('Frage',i.q);st.push({t:x,h:'Frage',show:i.q,pause:4,note:'Überlege kurz …'});st.push({t:x,h:'Antwort',text:FEST[6],hide:1,show:i.a});P('Antwort',i.a)})}
  let k=0,on=false;const back=t?'#/thema/'+t.id:'#/heute';
- show(`${bar('Hörlektion',back)}<div id="au" class="stack" style="flex:1"></div><div class="foot"><div class="meter"><i id="ap" style="width:0"></i></div><div class="row" style="justify-content:center"><button class="ib big-ib" id="ab" aria-label="Zurück">${icon('prev')}</button><button class="ib big-ib main" id="ay" aria-label="Abspielen">${icon('play')}</button><button class="ib big-ib" id="af" aria-label="Weiter">${icon('fwd')}</button></div><div class="seg">${[[.8,'Langsam'],[1,'Normal'],[1.2,'Schnell']].map(([r,n])=>`<button data-r="${r}" aria-pressed="${r===(S.p.rate||1)}">${n}</button>`).join('')}</div></div>`,()=>{
+ show(`${bar('Audio',back)}<div id="au" class="stack" style="flex:1"></div><div class="foot"><div class="meter"><i id="ap" style="width:0"></i></div><div class="row" style="justify-content:center"><button class="ib big-ib" id="ab" aria-label="Zurück">${icon('prev')}</button><button class="ib big-ib main" id="ay" aria-label="Abspielen">${icon('play')}</button><button class="ib big-ib" id="af" aria-label="Weiter">${icon('fwd')}</button></div><div class="seg">${[[.8,'Langsam'],[1,'Normal'],[1.2,'Schnell']].map(([r,n])=>`<button data-r="${r}" aria-pressed="${r===(S.p.rate||1)}">${n}</button>`).join('')}</div></div>`,()=>{
   const draw=()=>{const x=st[Math.min(k,st.length-1)],e=$('#au');if(!e)return;const text=x.show||(x.hide?st[k+1]?.text:x.text);e.innerHTML=`<p class="tag" ${col(x.t.subject)}>${esc(x.t.title)}</p>${bild(x.t)}<h2>${x.h}</h2><p class="q">${esc(text||'')}</p>${x.note?`<p class="mut">${x.note}</p>`:''}`;$('#ap').style.width=(k+1)/st.length*100+'%'};
   const bt=()=>{const b=$('#ay');if(b){b.innerHTML=icon(on?'pause':'play');b.setAttribute('aria-label',on?'Pause':'Abspielen')}};
   const start=async()=>{on=true;bt();const eig=ts.find(x=>x.kind==='sheet');if(eig&&!S.p.voiceAsked&&!await T.ready()&&navigator.onLine){S.p.voiceAsked=true;await saveP();if(await ask('Natürliche Stimme laden?','Dann klingt auch dein eigenes Blatt freundlich und natürlich. Einmal 145 MB, am besten im WLAN. Danach geht es ohne Internet.','Laden'))await voiceDialog();if(!$('#ay'))return}T.setRate(S.p.rate||1);T.play(st,{from:k,on:i=>{k=i;draw()},end:async()=>{on=false;k=0;bt();const e=$('#au');if(!e)return;const d=dayNo(),l=S.log[d]||{id:`${S.p.id}|${d}`,profile:S.p.id,day:d,n:0,r:0};S.log[d]=l;await DB.put('log',l);e.innerHTML=`<div class="stack center" style="margin:auto"><h1>Gut zugehört</h1><p class="mut">Jetzt ein paar Fragen dazu? So bleibt mehr hängen.</p><button class="btn pri" id="nq">Kurz üben</button></div>`;$('#nq').onclick=()=>{const a=ts.flatMap(t=>shuffle(t.items).slice(0,Math.ceil(8/ts.length)).map(i=>({i,t})));session(a,{back})}}});
@@ -386,7 +388,7 @@ function settings(){const p=S.p,ck=(k,t,s)=>`<label class="ck"><input type="chec
  ${standalone()?'':`<button class="btn" id="is">${icon('down')} App installieren</button>`}
  <details><summary>Datenschutz</summary><div class="card"><p>Fotos, Noten und Namen liegen nur auf diesem Gerät. Die App hat kein Konto, keinen Server und keine Werbung.</p><p>Nur wenn du selbst einen Text in eine KI-App kopierst, Google Kalender öffnest oder das Sprechen einschaltest, geht etwas an andere Anbieter.</p></div></details><p class="mut small" id="of"></p>`,()=>{
   $('#nm').onchange=async e=>{p.name=e.target.value.trim()||p.name;await saveP();toast('Gespeichert')};$$('[data-m]').forEach(b=>b.onclick=async()=>{p.minutes=+b.dataset.m;await saveP();$$('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b))});$$('[data-st]').forEach(b=>b.onclick=async()=>{p.stufe=+b.dataset.st;await saveP();$$('[data-st]').forEach(x=>x.setAttribute('aria-pressed',x===b))});$('#gl').onchange=async e=>{p.goal=+e.target.value;await saveP();toast('Gespeichert')};
-  $$('[data-r]').forEach(b=>b.onclick=async()=>{p.rate=+b.dataset.r;await saveP();$$('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x===b));T.setRate(p.rate)});$('#vp').onclick=()=>speak(PACKS[0].simple[0]);
+  $$('[data-r]').forEach(b=>b.onclick=async()=>{p.rate=+b.dataset.r;await saveP();$$('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x===b));T.setRate(p.rate)});$('#vp').onclick=()=>speak('Hallo! So klingt meine Stimme beim Vorlesen.');
   const vz=async()=>{const r=await T.ready(),z=$('#vz');if(!z)return;z.innerHTML=r?`<p class="small mut">Natürliche Stimme für eigene Blätter: geladen.</p><button class="btn" id="vd">Stimme entfernen (145 MB frei)</button>`:`<p class="small mut">Fertige Themen klingen schon natürlich. Für eigene Blätter kannst du die Stimme einmal laden.</p><button class="btn" id="vl">${icon('down')} Stimme laden (145 MB)</button>`;$('#vl')&&($('#vl').onclick=async()=>{await voiceDialog();vz()});$('#vd')&&($('#vd').onclick=async()=>{await T.dropVoice();vz()})};vz();
   $$('[data-c]').forEach(c=>c.onchange=async()=>{p[c.dataset.c]=c.checked;await saveP();document.documentElement.classList.toggle('gross',!!p.big)});
   const rem=()=>{const t=$('#rt').value.replace(':','');$('#ri').href=`erinnerung/${t}.ics`;const d=todayIso().replace(/-/g,''),en=String(+t.slice(0,2)+(t.slice(2)==='30'?1:0)).padStart(2,'0')+(t.slice(2)==='30'?'00':'30');$('#rg').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Zeit zum Lernen')+`&dates=${d}T${t}00/${d}T${en}00&recur=RRULE:FREQ%3DDAILY`};rem();$('#rt').onchange=async e=>{p.remind=e.target.value;rem();await saveP()};

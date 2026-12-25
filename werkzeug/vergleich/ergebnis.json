@@ -1,0 +1,66 @@
+{
+ "datum": "2026-12-25T20:41:03.326Z",
+ "hinweis": "Nur erfundene Testblätter, keine Schulunterlagen",
+ "seiten": {
+  "App ohne KI": {
+   "blaetter": {
+    "wasser": {
+     "lesen": 1,
+     "anzahl": 17,
+     "karten": 4,
+     "quiz": 6,
+     "belegt": 17,
+     "widerspruch": 0,
+     "unklar": 0,
+     "unvollstaendig": 0,
+     "anweisung": 0,
+     "abdeckung": 1,
+     "rest": [],
+     "sek": 2.313399999999965
+    },
+    "herz": {
+     "lesen": 1,
+     "anzahl": 19,
+     "karten": 5,
+     "quiz": 8,
+     "belegt": 19,
+     "widerspruch": 0,
+     "unklar": 0,
+     "unvollstaendig": 0,
+     "anweisung": 0,
+     "abdeckung": 1,
+     "rest": [],
+     "sek": 1.4430999999999767
+    },
+    "weimar": {
+     "lesen": 1,
+     "anzahl": 12,
+     "karten": 0,
+     "quiz": 6,
+     "belegt": 12,
+     "widerspruch": 0,
+     "unklar": 0,
+     "unvollstaendig": 0,
+     "anweisung": 0,
+     "abdeckung": 1,
+     "rest": [],
+     "sek": 1.4322000000000117
+    },
+    "bindung": {
+     "lesen": 1,
+     "anzahl": 12,
+     "karten": 4,
+     "quiz": 4,
+     "belegt": 12,
+     "widerspruch": 0,
+     "unklar": 0,
+     "unvollstaendig": 0,
+     "anweisung": 0,
+     "abdeckung": 1,
+     "rest": [],
+     "sek": 1.2457000000000116
+    }
+   }
+  }
+ }
+}

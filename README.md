@@ -1,4 +1,6 @@
-# Lernen – Testversion 2.0
+# Lernen – Testversion 2.5 (nur eigene Unterlagen)
+
+Siehe `ARCHITEKTUR.md` (Aufbau) und `PROJEKTSTATUS.md` (Integration, Tests und Grenzen).
 
 Getrennte Testversion. Texterkennung und Stimme lädt sie aus `../lernen-fuer-dumme/` (gleiche Adresse), der Speicher ist getrennt.
 
@@ -6,24 +8,28 @@ Einfache Lern-App (PWA) für iPhone, Android und PC. Blatt fotografieren, verste
 
 - Läuft komplett im Browser. Kein Konto, kein Server, keine Werbung, keine laufenden Kosten.
 - Fotos, Namen, Noten und Lernstand bleiben nur auf dem eigenen Gerät (IndexedDB).
-- In diesem Repository liegen nur App-Code, allgemeine Lernthemen und Tondateien. Keine persönlichen Daten.
+- In diesem Repository liegen nur App-Code und unpersönliche Testunterlagen. Keine persönlichen Daten.
 
 ## Aufbau
 
 | Ordner | Inhalt |
 | --- | --- |
-| `js/packs.js` | fertige Lernthemen |
+| `js/zeilen.js`, `js/saetze.js` | OCR-Text und vollständige Sätze |
+| `js/pruefen.js` | konservative Quellenprüfung importierter KI-Fragen |
 | `js/make.js` | macht aus Blatt-Text Lerninhalte |
 | `js/learn.js` | Wiederholung, Tagesplan, Noten |
 | `js/ocr.js` | Texterkennung auf dem Gerät |
 | `js/audio.js`, `js/sprache.js` | Vorlesen und Aussprache |
-| `audio/` | fertige Tondateien zu den Themen |
 | `erinnerung/` | Kalenderdateien für tägliche Erinnerungen |
 | `werkzeug/` | Skripte zum Bauen und Vertonen |
 
 ## Testen
 
-`npm i playwright && npx playwright install chromium && APP1=../lernen-fuer-dumme node tests/test.mjs`
+`node tests/integration25.mjs`
+
+`node tests/modul/saetze.mjs`, `node tests/modul/aussagen.mjs`, `node tests/modul/karten.mjs`, `node tests/modul/haerte.mjs` und `node tests/modul/blind.mjs`.
+
+Die älteren Browser-Tests enthalten noch Erwartungen an entfernte Fertigthemen. Aktuelle Browser-Stichproben: `PROJEKTSTATUS.md`.
 
 ## Ändern
 
@@ -38,5 +44,5 @@ Texte dazu in `licenses/`.
 - ONNX Runtime Web (MIT)
 - Lucide-Symbole (ISC)
 - Schrift Atkinson Hyperlegible (SIL OFL)
-- Stimme: Supertonic 3 von Supertone Inc. Code MIT, Modell [OpenRAIL-M](https://huggingface.co/supertone-oss-archive/supertonic-3/blob/main/LICENSE) mit Nutzungsbeschränkungen. Die Tondateien in `audio/` sind künstlich erzeugt.
+- Stimme: Supertonic 3 von Supertone Inc. Code MIT, Modell [OpenRAIL-M](https://huggingface.co/supertone-oss-archive/supertonic-3/blob/main/LICENSE) mit Nutzungsbeschränkungen. 
 - Schrift Lexend (SIL OFL)
